@@ -1,0 +1,655 @@
+/* ============================================
+   PRÉSENCE/ATTENDANCE - LIGHT GLASSMORPHISM
+   Theme: Rose/Bleu/Violet Clair
+   VERSION COHÉRENTE AVEC LE HTML
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --gradient-luxury: linear-gradient(135deg, #FF4D7D 0%, #9D4EDD 50%, #4A90E2 100%);
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(157, 78, 221, 0.25);
+    --shadow-glow: 0 8px 32px rgba(157, 78, 221, 0.12);
+    --shadow-3d: 0 20px 60px rgba(157, 78, 221, 0.15);
+    --text-primary: #1F2937;
+    --text-secondary: #6366F1;
+}
+
+body {
+    background: linear-gradient(135deg, #F8F7FF 0%, #FFF5F8 50%, #F0F4FF 100%);
+    min-height: 100vh;
+}
+
+/* ============================================
+   DATE FILTER - GLASSMORPHISM
+   ============================================ */
+
+.presence-filter-box {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    padding: 1.25rem 2rem;
+    border-radius: 9999px;
+    border: 1.5px solid var(--glass-border);
+    box-shadow: var(--shadow-glow);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.presence-filter-box:hover {
+    box-shadow: var(--shadow-3d);
+    transform: translateY(-2px);
+}
+
+.filter-label {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.custom-date-input {
+    padding: 0.75rem 1.5rem;
+    border: 1.5px solid var(--glass-border);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.custom-date-input:focus {
+    outline: none;
+    border-color: rgba(157, 78, 221, 0.5);
+    box-shadow: 
+        0 0 0 4px rgba(157, 78, 221, 0.1),
+        0 8px 24px rgba(157, 78, 221, 0.15);
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   PRESENCE STATS GRID - 3D FLOATING CARDS
+   ============================================ */
+
+.presence-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.p-stat-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 32px;
+    padding: 2.25rem;
+    box-shadow: var(--shadow-3d);
+    border: 1.5px solid var(--glass-border);
+    border-left: 5px solid;
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.p-stat-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.4));
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+}
+
+.p-stat-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 30px 70px rgba(157, 78, 221, 0.2);
+}
+
+.p-stat-card:hover::before {
+    opacity: 1;
+}
+
+.p-stat-card.border-green {
+    border-left-color: #10B981;
+}
+
+.p-stat-card.border-orange {
+    border-left-color: #EA580C;
+}
+
+.p-stat-card.border-red {
+    border-left-color: #DC2626;
+}
+
+.p-stat-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+    box-shadow: 
+        0 12px 32px rgba(157, 78, 221, 0.15),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    animation: iconFloat 3s ease-in-out infinite;
+    position: relative;
+}
+
+@keyframes iconFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(8deg); }
+}
+
+.p-stat-card:hover .p-stat-icon {
+    transform: scale(1.2) rotate(15deg);
+    box-shadow: 
+        0 20px 50px rgba(157, 78, 221, 0.25),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.05);
+}
+
+.border-green .p-stat-icon {
+    background: rgba(16, 185, 129, 0.12);
+    color: #10B981;
+    border: 1.5px solid rgba(16, 185, 129, 0.2);
+}
+
+.border-orange .p-stat-icon {
+    background: rgba(251, 146, 60, 0.12);
+    color: #EA580C;
+    border: 1.5px solid rgba(251, 146, 60, 0.2);
+}
+
+.border-red .p-stat-icon {
+    background: rgba(220, 38, 38, 0.12);
+    color: #DC2626;
+    border: 1.5px solid rgba(220, 38, 38, 0.2);
+}
+
+.p-stat-info {
+    flex: 1;
+}
+
+.p-stat-label {
+    font-size: 0.85rem;
+    color: rgba(99, 102, 241, 0.7);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+}
+
+.p-stat-value {
+    font-size: 3.5rem;
+    font-weight: 900;
+    background: var(--gradient-luxury);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    line-height: 1;
+    filter: drop-shadow(0 0 15px rgba(157, 78, 221, 0.15));
+    display: block;
+}
+
+/* ============================================
+   TABLE SECTION - ULTRA GLASS
+   ============================================ */
+
+.table-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 32px;
+    box-shadow: var(--shadow-3d);
+    border: 1.5px solid var(--glass-border);
+    overflow: visible;
+    animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    animation-delay: 0.2s;
+    position: relative;
+    
+}
+
+.table-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(157, 78, 221, 0.02), transparent);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.table-container:hover::before {
+    opacity: 1;
+}
+
+.table-header {
+    padding: 2rem 2.5rem;
+    border-bottom: 1px solid rgba(157, 78, 221, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(157, 78, 221, 0.05), rgba(255, 107, 157, 0.05));
+    backdrop-filter: blur(10px);
+}
+
+.table-header h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: var(--gradient-luxury);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.table-header h3 i {
+    font-size: 1.75rem;
+    filter: drop-shadow(0 0 10px rgba(157, 78, 221, 0.15));
+}
+
+.export-btn {
+    padding: 1rem 2rem;
+    border-radius: 16px;
+    background: rgba(220, 38, 38, 0.12);
+    color: #DC2626;
+    border: 1.5px solid rgba(220, 38, 38, 0.25);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    box-shadow: 0 8px 24px rgba(220, 38, 38, 0.1);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(10px);
+}
+
+.export-btn:hover {
+    background: rgba(220, 38, 38, 0.2);
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 16px 40px rgba(220, 38, 38, 0.2);
+}
+
+/* ============================================
+   CUSTOM TABLE - GLASSMORPHISM
+   ============================================ */
+
+.custom-table {
+    width: 100%;
+    border-collapse: collapse; /* IMPORTANT */
+    table-layout: fixed; /* évite les décalages */
+    
+    min-width: 700px; /* plus propre */
+
+
+}
+
+
+.custom-table thead {
+    background: linear-gradient(135deg, rgba(157, 78, 221, 0.08), rgba(255, 107, 157, 0.08));
+    backdrop-filter: blur(10px);
+    position: relative;
+}
+
+.custom-table thead::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--gradient-luxury);
+    box-shadow: 0 0 15px rgba(157, 78, 221, 0.2);
+    pointer-events: none;
+}
+
+.custom-table th,
+.custom-table td {
+    padding: 1.5rem;
+    text-align: left;
+    vertical-align: middle;
+}
+
+
+
+.custom-table tbody tr {
+    border-bottom: 1px solid rgba(157, 78, 221, 0.08);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+}
+
+.custom-table tbody tr::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--gradient-luxury);
+    transform: scaleY(0);
+    transition: transform 0.4s;
+    pointer-events: none;
+}
+
+.custom-table tbody tr:hover {
+    background: linear-gradient(90deg, rgba(157, 78, 221, 0.04), transparent);
+}
+
+.custom-table tbody tr:hover::before {
+    transform: scaleY(1);
+}
+
+.custom-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.custom-table td {
+    padding: 1.75rem;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+/* ============================================
+   EMPLOYEE CELL - 3D AVATAR
+   ============================================ */
+
+.employee-cell {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.employee-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 9999px;
+    background: var(--gradient-luxury);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+    box-shadow: 
+        0 8px 24px rgba(157, 78, 221, 0.25),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    position: relative;
+}
+
+.employee-avatar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3), transparent);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.custom-table tbody tr:hover .employee-avatar {
+    transform: scale(1.15) rotate(5deg);
+    box-shadow: 
+        0 12px 32px rgba(157, 78, 221, 0.35),
+        0 0 30px rgba(255, 77, 125, 0.25);
+}
+
+.employee-info {
+    flex: 1;
+}
+
+.employee-name {
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+    transition: all 0.4s;
+}
+
+.custom-table tbody tr:hover .employee-name {
+    color: #FF4D7D;
+    text-shadow: 0 0 10px rgba(255, 77, 125, 0.2);
+}
+
+.employee-dept {
+    font-size: 0.85rem;
+    color: rgba(99, 102, 241, 0.6);
+}
+
+/* ============================================
+   TIME BADGE - MONOSPACE GLASS
+   ============================================ */
+
+.time-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    font-family: 'Monaco', 'Courier New', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    border: 1.5px solid var(--glass-border);
+    box-shadow: 0 4px 16px rgba(157, 78, 221, 0.08);
+}
+
+/* ============================================
+   STATUS BADGE - GLOWING EFFECT
+   ============================================ */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    backdrop-filter: blur(10px);
+    border: 1.5px solid;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.status-badge::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: statusPulse 2s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 10px currentColor;
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(0.9);
+        box-shadow: 0 0 15px currentColor;
+    }
+}
+
+.status-badge.present {
+    background: rgba(16, 185, 129, 0.12);
+    color: #10B981;
+    border-color: rgba(16, 185, 129, 0.25);
+    box-shadow: 0 4px 16px rgba(16, 185, 129, 0.1);
+}
+
+.status-badge.present::before {
+    background: #10B981;
+    box-shadow: 0 0 12px #10B981;
+}
+
+.status-badge.late {
+    background: rgba(251, 146, 60, 0.12);
+    color: #EA580C;
+    border-color: rgba(251, 146, 60, 0.25);
+    box-shadow: 0 4px 16px rgba(251, 146, 60, 0.1);
+}
+
+.status-badge.late::before {
+    background: #EA580C;
+    box-shadow: 0 0 12px #EA580C;
+}
+
+.status-badge.absent {
+    background: rgba(220, 38, 38, 0.12);
+    color: #DC2626;
+    border-color: rgba(220, 38, 38, 0.25);
+    box-shadow: 0 4px 16px rgba(220, 38, 38, 0.1);
+}
+
+.status-badge.absent::before {
+    background: #DC2626;
+    box-shadow: 0 0 12px #DC2626;
+}
+
+/* ============================================
+   STAGGER ANIMATIONS
+   ============================================ */
+
+.p-stat-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.p-stat-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.p-stat-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .presence-stats-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    
+    .p-stat-icon {
+        width: 64px;
+        height: 64px;
+        font-size: 1.75rem;
+    }
+    
+    .p-stat-value {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .presence-stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .table-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 32px;
+    box-shadow: var(--shadow-3d);
+    border: 1.5px solid var(--glass-border);
+    overflow-x: auto; /* <-- permet scroll horizontal partout */
+    overflow-y: hidden; /* optionnel, pour éviter scroll vertical */
+    position: relative;
+}
+
+    
+    .custom-table {
+    width: 100%;
+    min-width: 900px; /* s’assure que toutes les colonnes restent visibles */
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+    .table-header {
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: flex-start;
+    }
+    
+    .presence-filter-box {
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 24px;
+    }
+}
+/* ===== FIX TABLE DÉCALAGE ===== */
+
+.table-container {
+    overflow: hidden; /* IMPORTANT */
+}
+
+/* Enlève le décalage interne */
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+/* Forcer alignement parfait */
+.custom-table thead,
+.custom-table tbody {
+    width: 100%;
+}
+
+/* Alignement colonnes */
+.custom-table th,
+.custom-table td {
+    padding: 1.5rem;
+    vertical-align: middle;
+}
+
+/* Supprimer effet qui pousse le tableau */
+.custom-table thead::after {
+    display: none;
+}
+
+/* Supprimer barre verticale hover qui peut créer illusion de décalage */
+.custom-table tbody tr::before {
+    display: none;
+}

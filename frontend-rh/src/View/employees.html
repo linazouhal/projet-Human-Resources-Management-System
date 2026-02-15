@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRSystem - Gestion des Employés</title>
+    
+    <script src="../Controller/auth-guard.js"></script>
+    <script src="../Controller/config.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/variables.css">
+    <link rel="stylesheet" href="../CSS/dashboard-rh.css">
+    <link rel="stylesheet" href="../CSS/side-barre.css">
+    <link rel="stylesheet" href="../CSS/fix-clicks.css">
+    <link rel="stylesheet" href="../CSS/employees.css">
+    <link rel="stylesheet" href="../CSS/dark-mode.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-box">
+            <div class="logo-square">
+                <span class="logo-letters">HR</span>
+            </div>
+            <h1 class="logo-title">HR<span class="logo-system">System</span></h1>
+        </div>
+        
+        <nav class="sidebar-section">
+            <p class="section-title">Menu Principal</p>
+            <div class="nav-menu">
+                <a href="dashboard-rh.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-chart-pie"></i></span>
+    <span>Vue d'ensemble</span>
+</a>
+
+<a href="employees.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-users"></i></span>
+    <span>Employés</span>
+</a>
+
+<a href="rh-presence.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-clock"></i></span>
+    <span>Présence</span>
+</a>
+
+<a href="rh-departements.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-folder-tree"></i></span>
+    <span>Départements</span>
+</a>
+            </div>
+        </nav>
+
+        <nav class="sidebar-section">
+            <p class="section-title">Gestion RH</p>
+            <div class="nav-menu">
+                <a href="annonces-rh.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
+    <span>Annonces</span>
+</a>
+
+<a href="leaves.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
+    <span>Congés</span>
+</a>
+
+<a href="bulletins-rh.html" class="nav-link active">
+    <span class="nav-icon"><i class="fa-solid fa-file-invoice-dollar"></i></span>
+    <span>Bulletins de paie</span>
+</a>
+            </div>
+        </nav>
+
+        
+
+<a href="#" onclick="logout()" class="nav-link" style="color: #f87171;">
+    <span class="nav-icon"><i class="fa-solid fa-right-from-bracket"></i></span>
+    <span>Déconnexion</span>
+</a>
+            </div>
+        </nav>
+    </aside>
+
+    <main class="main-wrapper">
+        <header class="page-header">
+            <div class="header-left">
+                <h1>👥 Gestion des Employés</h1>
+                <p class="header-subtitle">Administration globale du personnel</p>
+            </div>
+
+            <div class="header-right">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Rechercher un matricule, nom...">
+                </div>
+                <button class="btn-primary" id="addEmployeeBtn">
+                    <span class="nav-icon">➕</span> Nouveau
+                </button>
+                <div class="user-avatar" title="Admin Profil">AD</div>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card purple">
+                <p class="stat-label">Total Employés</p>
+                <div class="stat-value" id="totalEmployees">0</div>
+            </div>
+            <div class="stat-card blue">
+                <p class="stat-label">Actifs</p>
+                <div class="stat-value" id="activeEmployees">0</div>
+            </div>
+            <div class="stat-card pink">
+                <p class="stat-label">Départements</p>
+                <div class="stat-value" id="totalDepartments">0</div>
+            </div>
+        </section>
+
+        <div class="table-container">
+            <table class="employees-table">
+                <thead>
+                    <tr>
+                        <th>Matricule</th>
+                        <th>Employé</th>
+                        <th>Poste</th>
+                        <th>Département</th>
+                        <th>Contrat</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="employeesTableBody">
+                    </tbody>
+            </table>
+        </div>
+
+        <div class="pagination-container">
+            <button id="prevPage" class="btn-pagination" disabled>Précédent</button>
+            <span id="pageInfo">Page 1 sur 1</span>
+            <button id="nextPage" class="btn-pagination">Suivant</button>
+        </div>
+    </main>
+
+    <div id="employeeModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Nouvel Employé</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="employeeForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Prénom</label>
+                        <input type="text" id="firstName" class="input-field" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nom</label>
+                        <input type="text" id="lastName" class="input-field" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email professionnel</label>
+                        <input type="email" id="email" class="input-field" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Poste</label>
+                        <input type="text" id="position" class="input-field">
+                    </div>
+                    <div class="form-group">
+                        <label>Département</label>
+                        <select id="departmentId" class="input-field"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Type de Contrat</label>
+                        <select id="contractType" class="input-field">
+                            <option value="CDI">CDI</option>
+                            <option value="CDD">CDD</option>
+                            <option value="Stage">Stage</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel close-modal">Annuler</button>
+                    <button type="submit" class="btn-save">Enregistrer l'employé</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../Controller/i18n-theme.js"></script>
+    <script src="../Controller/employees.js"></script>
+</body>
+</html>

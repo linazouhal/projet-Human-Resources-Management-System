@@ -1,0 +1,669 @@
+/* ===== INSCRIPTION CSS PROFESSIONNEL - Couleurs du projet ===== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    /* Couleurs principales du projet */
+    --primary-blue: #1e40af;
+    --primary-blue-light: #3b82f6;
+    --primary-purple: #7c3aed;
+    --primary-purple-light: #8b5cf6;
+    --primary-pink: #ec4899;
+    --primary-pink-light: #f472b6;
+    --primary-pink-dark: #be185d;
+    
+    /* Arrière-plans */
+    --bg-dark: #0f172a;
+    --bg-darker: #020617;
+    --glass-bg: rgba(30, 41, 59, 0.7);
+    --glass-border: rgba(139, 92, 246, 0.2);
+    
+    /* Textes */
+    --text-main: #ffffff;
+    --text-muted: #cbd5e1;
+    --text-light: #e2e8f0;
+    --text-dark: #1e293b;
+    
+    /* Inputs */
+    --bg-input: rgba(255, 255, 255, 0.95);
+    
+    /* Effets */
+    --glow-blue: rgba(59, 130, 246, 0.4);
+    --glow-purple: rgba(139, 92, 246, 0.4);
+    --glow-pink: rgba(236, 72, 153, 0.4);
+    
+    /* Bordures et ombres */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.25);
+    --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.auth-page {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 50%, #1e1b4b 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: var(--text-main);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Effet de fond animé */
+body.auth-page::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.15;
+    z-index: 0;
+    pointer-events: none;
+    background: 
+        radial-gradient(circle at 20% 50%, var(--glow-purple) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, var(--glow-blue) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, var(--glow-pink) 0%, transparent 50%);
+    animation: backgroundMove 20s ease-in-out infinite;
+}
+
+@keyframes backgroundMove {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(50px, -30px); }
+    50% { transform: translate(-30px, 50px); }
+    75% { transform: translate(30px, 30px); }
+}
+
+/* ===== LIEN RETOUR ===== */
+.back-link {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    color: var(--primary-blue-light);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.back-link:hover {
+    transform: translateX(-5px);
+    color: var(--primary-pink);
+}
+
+/* ===== CONTENEUR PRINCIPAL ===== */
+.auth-container {
+    display: flex;
+    width: 100%;
+    max-width: 1100px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+    animation: fadeInScale 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* ===== CÔTÉ GAUCHE (INFORMATIONS) ===== */
+.auth-side-left {
+    flex: 1;
+    padding: 60px 50px;
+    background: linear-gradient(135deg, rgba(30, 64, 175, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%);
+    border-right: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 40px;
+    letter-spacing: -1px;
+    color: var(--text-main);
+}
+
+.logo span {
+    background: linear-gradient(to right, var(--primary-blue-light), var(--primary-purple), var(--primary-pink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.auth-side-left h1 {
+    font-size: 3rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--text-main) 0%, var(--text-light) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.auth-side-left p {
+    color: var(--text-muted);
+    font-size: 1.15rem;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.features {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.features li {
+    margin-bottom: 18px;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.features li::before {
+    content: '✓';
+    color: var(--primary-pink);
+    font-weight: bold;
+    background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-pink) 100%);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+/* ===== CÔTÉ DROIT (FORMULAIRE) ===== */
+.auth-form-right {
+    flex: 1.1;
+    padding: 60px 50px;
+    background: rgba(15, 23, 42, 0.3);
+    overflow-y: auto;
+    max-height: 90vh;
+}
+
+/* Scrollbar personnalisée */
+.auth-form-right::-webkit-scrollbar {
+    width: 8px;
+}
+
+.auth-form-right::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.auth-form-right::-webkit-scrollbar-thumb {
+    background: var(--primary-purple);
+    border-radius: 10px;
+}
+
+.auth-form-right h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--text-main);
+    text-align: center;
+}
+
+.form-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 35px;
+}
+
+/* ===== FORMULAIRE ===== */
+#registerForm {
+    animation: slideUp 0.6s ease-out 0.2s backwards;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Rangée de formulaire */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 0;
+}
+
+/* Groupe d'input */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    background: var(--bg-input);
+    color: var(--text-dark);
+    font-size: 1rem;
+    font-family: inherit;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    outline: none;
+    background: white;
+    border-color: var(--primary-purple);
+    box-shadow: 0 0 0 4px var(--glow-purple);
+}
+
+.input-group input::placeholder {
+    color: #94a3b8;
+}
+
+/* Bouton œil pour mot de passe */
+.eye-btn {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    opacity: 0.6;
+    transition: all 0.3s;
+}
+
+.eye-btn:hover {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* ===== SÉLECTION DE RÔLE ===== */
+.role-selection {
+    margin: 25px 0;
+    padding: 25px;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.08) 0%, rgba(236, 72, 153, 0.08) 100%);
+    border-radius: 16px;
+    border: 2px solid var(--glass-border);
+}
+
+.role-label {
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-light);
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.role-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.role-option {
+    position: relative;
+    cursor: pointer;
+}
+
+.role-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.role-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 100px;
+}
+
+.role-option:hover .role-box {
+    background: rgba(139, 92, 246, 0.15);
+    border-color: var(--primary-purple-light);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(139, 92, 246, 0.2);
+}
+
+.role-option input[type="radio"]:checked + .role-box {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(236, 72, 153, 0.25));
+    border-color: var(--primary-pink);
+    box-shadow: 0 8px 25px var(--glow-pink);
+    transform: scale(1.05);
+}
+
+.role-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.role-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-light);
+}
+
+.role-option input[type="radio"]:checked + .role-box .role-name {
+    color: var(--text-main);
+}
+
+/* ===== INDICATEUR DE FORCE DU MOT DE PASSE ===== */
+.password-strength {
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+.strength-bar-container {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.strength-bar {
+    height: 100%;
+    width: 0%;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 10px;
+}
+
+.strength-text {
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: block;
+    text-align: right;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ===== CHECKBOX STYLISÉE ===== */
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 40px;
+    margin: 25px 0;
+    cursor: pointer;
+    font-size: 0.95rem;
+    user-select: none;
+    color: var(--text-light);
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: absolute;
+    left: 0;
+    height: 26px;
+    width: 26px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.checkbox-container:hover input ~ .checkmark {
+    background-color: rgba(139, 92, 246, 0.15);
+    border-color: var(--primary-purple);
+}
+
+.checkbox-container input:checked ~ .checkmark {
+    background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-pink) 100%);
+    border-color: var(--primary-purple);
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.checkbox-container .checkmark:after {
+    left: 7px;
+    top: 3px;
+    width: 6px;
+    height: 12px;
+    border: solid white;
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+}
+
+/* ===== BOUTON PRINCIPAL ===== */
+.btn-login {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--primary-pink) 0%, var(--primary-pink-dark) 100%);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 20px var(--glow-pink);
+    margin-top: 10px;
+}
+
+.btn-login:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px var(--glow-pink);
+}
+
+.btn-login:active {
+    transform: translateY(-1px);
+}
+
+.btn-login:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ===== PIED DE PAGE FORMULAIRE ===== */
+.footer-auth {
+    text-align: center;
+    margin-top: 30px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.footer-auth a {
+    color: var(--primary-blue-light);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.3s;
+}
+
+.footer-auth a:hover {
+    color: var(--primary-pink);
+    text-decoration: underline;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .auth-container {
+        max-width: 900px;
+    }
+    
+    .auth-side-left h1 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .auth-container {
+        flex-direction: column;
+        max-width: 500px;
+    }
+
+    .auth-side-left {
+        border-right: none;
+        border-bottom: 1px solid var(--glass-border);
+        padding: 40px 30px;
+    }
+
+    .auth-side-left h1 {
+        font-size: 2rem;
+    }
+
+    .auth-form-right {
+        padding: 40px 30px;
+        max-height: none;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .role-options {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .role-box {
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 15px 20px;
+        height: auto;
+    }
+
+    .role-icon {
+        margin-bottom: 0;
+        margin-right: 15px;
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body.auth-page {
+        padding: 10px;
+    }
+
+    .back-link {
+        top: 15px;
+        left: 15px;
+        font-size: 0.85rem;
+    }
+
+    .auth-side-left,
+    .auth-form-right {
+        padding: 30px 20px;
+    }
+
+    .auth-side-left h1 {
+        font-size: 1.75rem;
+    }
+
+    .auth-form-right h2 {
+        font-size: 2rem;
+    }
+
+    .role-selection {
+        padding: 20px 15px;
+    }
+}
+
+/* ===== UTILITIES ===== */
+.text-center {
+    text-align: center;
+}
+
+::selection {
+    background: var(--primary-purple);
+    color: white;
+}
+
+::-moz-selection {
+    background: var(--primary-purple);
+    color: white;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+}

@@ -1,0 +1,59 @@
+/* Version FINALE - Corrections minimales uniquement */
+/* NE PAS MODIFIER - Juste corrections de clics et positionnement */
+
+/* CORRECTION 1: Tableau pas coupé */
+.table-container {
+    overflow: visible !important;
+}
+
+/* CORRECTION 2: Tous les ::before non bloquants */
+*::before,
+*::after {
+    pointer-events: none !important;
+}
+
+/* CORRECTION 3: Tous les boutons cliquables */
+button,
+a,
+select,
+input,
+textarea,
+.action-btn,
+.btn-primary,
+.btn-secondary,
+.btn-save,
+.btn-cancel,
+.close-btn,
+.close-modal,
+.btn-pagination,
+.action-icon-btn {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    position: relative;
+    z-index: 100 !important;
+}
+
+/* CORRECTION 4: Modal cliquable */
+.modal-overlay {
+    pointer-events: none !important;
+}
+
+.modal-overlay.active {
+    pointer-events: auto !important;
+}
+
+.modal-content {
+    pointer-events: auto !important;
+}
+
+/* CORRECTION 5: Contenu du tableau cliquable */
+.employees-table,
+.employees-table *,
+.payslips-table,
+.payslips-table *,
+.leaves-table,
+.leaves-table *,
+.custom-table,
+.custom-table * {
+    pointer-events: auto !important;
+}

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulletins de Paie - RH</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/variables.css">
+    <link rel="stylesheet" href="../CSS/dashboard-rh.css">
+    <link rel="stylesheet" href="../CSS/bulletins-rh.css">
+   <link rel="stylesheet" href="../CSS/side-barre.css">
+    <link rel="stylesheet" href="../CSS/bullt.css">
+    <link rel="stylesheet" href="../CSS/fix-clicks.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    
+    <aside class="sidebar">
+        <div class="logo-box">
+            <div class="logo-square">
+                <span class="logo-letters">HR</span>
+            </div>
+            <h1 class="logo-title">HR<span class="logo-system">System</span></h1>
+        </div>
+        
+        <nav class="sidebar-section">
+            <p class="section-title">Menu Principal</p>
+            <div class="nav-menu">
+                <a href="dashboard-rh.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-chart-pie"></i></span>
+    <span>Vue d'ensemble</span>
+</a>
+
+<a href="employees.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-users"></i></span>
+    <span>Employés</span>
+</a>
+
+<a href="rh-presence.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-clock"></i></span>
+    <span>Présence</span>
+</a>
+
+<a href="rh-departements.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-folder-tree"></i></span>
+    <span>Départements</span>
+</a>
+            </div>
+        </nav>
+
+        <nav class="sidebar-section">
+            <p class="section-title">Gestion RH</p>
+            <div class="nav-menu">
+                <a href="annonces-rh.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
+    <span>Annonces</span>
+</a>
+
+<a href="leaves.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
+    <span>Congés</span>
+</a>
+
+<a href="bulletins-rh.html" class="nav-link active">
+    <span class="nav-icon"><i class="fa-solid fa-file-invoice-dollar"></i></span>
+    <span>Bulletins de paie</span>
+</a>
+            </div>
+        </nav>
+
+       
+
+<a href="#" onclick="logout()" class="nav-link" style="color: #f87171;">
+    <span class="nav-icon"><i class="fa-solid fa-right-from-bracket"></i></span>
+    <span>Déconnexion</span>
+</a>
+            </div>
+        </nav>
+    </aside>
+
+    <main class="main-wrapper">
+       
+        <header class="page-header">
+            <div>
+               <h1 class="page-title">
+    <i class="fa-solid fa-sack-dollar"></i> Bulletins de Paie
+</h1>
+                <p class="page-subtitle">Générer et gérer les bulletins de paie des employés</p>
+            </div>
+            <div class="header-actions">
+               <button class="btn-primary" onclick="openGenerateModal()">
+    <i class="fa-solid fa-plus"></i> Générer un bulletin
+</button>
+
+<button class="btn-secondary" onclick="generateBulkPayslips()">
+    <i class="fa-solid fa-boxes-stacked"></i> Génération en masse
+</button>
+            </div>
+        </header>
+
+     
+        <div class="stats-grid">
+            <div class="stat-card purple">
+                <div class="stat-icon"><i class="fa-solid fa-chart-column"></i></div>
+                <div class="stat-label">Total bulletins générés</div>
+                <div class="stat-value" id="totalPayslips">--</div>
+                <div class="stat-subtitle">Ce mois-ci</div>
+            </div>
+
+            
+
+            
+
+            <div class="stat-card green">
+                <div class="stat-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+                <div class="stat-label">Masse salariale</div>
+                <div class="stat-value" id="totalSalary">--</div>
+                <div class="stat-subtitle">Total net ce mois</div>
+            </div>
+        </div>
+
+        
+        <div class="table-container">
+            <table class="payslips-table">
+                <thead>
+                    <tr>
+                        <th>Employé</th>
+                        <th>Période</th>
+                        <th>Salaire Brut</th>
+                        <th>Déductions</th>
+                        <th>Salaire Net</th>
+                        
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="payslipsTableBody">
+                    <tr>
+                        <td colspan="7" class="empty-state">
+                            <div class="loading-spinner"></div>
+                            <p>Chargement des bulletins...</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+   
+    <div id="generateModal" class="modal">
+        <div class="modal-overlay" onclick="closeGenerateModal()"></div>
+        <div class="modal-content large">
+            
+<h2><i class="fa-solid fa-plus"></i> Générer un bulletin de paie</h2>
+<button class="close-btn" onclick="closeGenerateModal()">
+    <i class="fa-solid fa-xmark"></i>
+</button>
+            <form id="generateForm" onsubmit="generatePayslip(event)">
+                <div class="modal-body">
+                
+                    <div class="form-section">
+                       <h3><i class="fa-solid fa-user"></i> Employé</h3>
+                        <div class="form-group">
+                            <label>Sélectionner un employé *</label>
+                            <select id="employeeSelect" required onchange="loadEmployeeData()">
+                                <option value="">-- Choisir un employé --</option>
+                            </select>
+                        </div>
+                        <div id="employeeInfo" class="employee-info" style="display: none;">
+                            <p><strong>Poste:</strong> <span id="empPosition">--</span></p>
+                            <p><strong>Département:</strong> <span id="empDepartment">--</span></p>
+                            <p><strong>Salaire de base:</strong> <span id="empBaseSalary">--</span> DH</p>
+                        </div>
+                    </div>
+
+                  
+                    <div class="form-section">
+                        <h3><i class="fa-solid fa-calendar-days"></i> Période</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Mois *</label>
+                                <select id="payslipMonth" required>
+                                    <option value="1">Janvier</option>
+                                    <option value="2">Février</option>
+                                    <option value="3">Mars</option>
+                                    <option value="4">Avril</option>
+                                    <option value="5">Mai</option>
+                                    <option value="6">Juin</option>
+                                    <option value="7">Juillet</option>
+                                    <option value="8">Août</option>
+                                    <option value="9">Septembre</option>
+                                    <option value="10">Octobre</option>
+                                    <option value="11">Novembre</option>
+                                    <option value="12">Décembre</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Année *</label>
+                                <select id="payslipYear" required>
+                                    <option value="2026">2026</option>
+                                    <option value="2025">2025</option>
+                                    <option value="2024">2024</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="form-section">
+                        <h3><i class="fa-solid fa-wallet"></i> Rémunération</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Salaire de base *</label>
+                                <input type="number" id="baseSalary" step="0.01" required onchange="calculateNet()">
+                            </div>
+                            <div class="form-group">
+                                <label>Heures supplémentaires</label>
+                                <input type="number" id="overtime" step="0.01" value="0" onchange="calculateNet()">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Primes</label>
+                                <input type="number" id="bonuses" step="0.01" value="0" onchange="calculateNet()">
+                            </div>
+                            <div class="form-group">
+                                <label>Autres indemnités</label>
+                                <input type="number" id="allowances" step="0.01" value="0" onchange="calculateNet()">
+                            </div>
+                        </div>
+                        <div class="total-row">
+                            <strong>Salaire Brut:</strong>
+                            <span id="grossSalary" class="amount">0.00 DH</span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="form-section">
+                       <h3><i class="fa-solid fa-minus"></i> Déductions</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>CNSS (Cotisations sociales)</label>
+                                <input type="number" id="cnss" step="0.01" value="0" onchange="calculateNet()">
+                            </div>
+                            <div class="form-group">
+                                <label>AMO (Assurance maladie)</label>
+                                <input type="number" id="amo" step="0.01" value="0" onchange="calculateNet()">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>IR (Impôt sur le revenu)</label>
+                                <input type="number" id="ir" step="0.01" value="0" onchange="calculateNet()">
+                            </div>
+                            <div class="form-group">
+                                <label>Autres retenues</label>
+                                <input type="number" id="otherDeductions" step="0.01" value="0" onchange="calculateNet()">
+                            </div>
+                        </div>
+                        <div class="total-row">
+                            <strong>Total Déductions:</strong>
+                            <span id="totalDeductions" class="amount">0.00 DH</span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="form-section result-section">
+                       <h3><i class="fa-solid fa-circle-check"></i> Résultat</h3>
+                        <div class="net-salary-box">
+                            <div class="net-label">Salaire Net à payer</div>
+                            <div class="net-value" id="netSalary">0.00 DH</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeGenerateModal()">Annuler</button>
+                    <button type="submit" class="btn-primary">
+    <i class="fa-solid fa-floppy-disk"></i> Générer le bulletin
+</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+   
+    <div id="detailsModal" class="modal">
+        <div class="modal-overlay" onclick="closeDetailsModal()"></div>
+        <div class="modal-content large">
+            <div class="modal-header">
+               <h2><i class="fa-solid fa-file-lines"></i> Détails du bulletin</h2>
+                <button class="close-btn" onclick="closeDetailsModal()">✕</button>
+            </div>
+            <div class="modal-body" id="detailsContent">
+              
+
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeDetailsModal()">Fermer</button>
+             <button class="btn-primary" onclick="downloadPayslipPDF()">
+    <i class="fa-solid fa-download"></i> Télécharger PDF
+</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../Controller/config.js"></script>
+    <script src="../Controller/auth-guard.js"></script>
+    <script src="../Controller/i18n-theme.js"></script>
+    <script src="../Controller/bulletins-rh.js"></script>
+</body>
+</html>

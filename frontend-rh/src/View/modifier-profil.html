@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier mon Profil - HRSystem</title>
+    <script src="../Controller/auth-guard.js"></script>
+    <link rel="stylesheet" href="../CSS/variables.css">
+    <link rel="stylesheet" href="../CSS/employees.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="logo"><div class="logo-box">HR</div><h1>HR<span class="purple">System</span></h1></div>
+            <nav>
+                <a href="dashboard-employe.html"><i class="icon">📊</i> Tableau de bord</a>
+                <a href="mes-informations.html" class="active"><i class="icon">👤</i> Mes informations</a>
+                <a href="mes conges.html"><i class="icon">📅</i> Mes congés</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1>✏️ Modifier mes coordonnées</h1>
+                <p>Mettez à jour vos informations de contact pour que l'équipe RH puisse vous joindre.</p>
+            </div>
+
+            <div class="info-grid" style="grid-template-columns: 1fr; max-width: 800px;">
+                <div class="info-section">
+                    <div class="section-header">
+                        <h2>Informations de contact</h2>
+                    </div>
+                    
+                    <form id="updateProfileForm" class="form-container">
+                        <div class="form-group">
+                            <label class="label">Téléphone</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Ex: 06 12 34 56 78" class="input-field">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="label">Email Personnel</label>
+                            <input type="email" id="email" name="email" placeholder="votre@email.com" class="input-field">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="label">Adresse</label>
+                            <input type="text" id="address" name="address" placeholder="Rue et numéro" class="input-field">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="label">Ville</label>
+                                <input type="text" id="city" name="city" class="input-field">
+                            </div>
+                            <div class="form-group">
+                                <label class="label">Code Postal</label>
+                                <input type="text" id="postalCode" name="postalCode" class="input-field">
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn-download">Enregistrer les modifications</button>
+                            <button type="button" onclick="window.location.href='informations.html'" class="btn-edit">Annuler</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="../Controller/config.js"></script>
+     <script src="../Controller/i18n-theme.js"></script>
+    <script src="../Controller/modifier-profil.js"></script>
+</body>
+</html> 

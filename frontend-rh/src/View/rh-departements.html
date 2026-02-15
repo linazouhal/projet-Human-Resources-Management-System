@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Départements - HR System</title>
+    <script src="../Controller/auth-guard.js"></script>
+    <link rel="stylesheet" href="../CSS/variables.css">
+    <link rel="stylesheet" href="../CSS/dashboard-rh.css">
+    <link rel="stylesheet" href="../CSS/rh-departements.css">
+    <link rel="stylesheet" href="../CSS/side-barre.css">
+    <link rel="stylesheet" href="../CSS/fix-clicks.css">
+    <link rel="stylesheet" href="../CSS/dark-mode.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+    <div class="app-layout">
+        
+        <aside class="sidebar">
+        <div class="logo-box">
+            <div class="logo-square">
+                <span class="logo-letters">HR</span>
+            </div>
+            <h1 class="logo-title">HR<span class="logo-system">System</span></h1>
+        </div>
+        
+        <nav class="sidebar-section">
+            <p class="section-title">Menu Principal</p>
+            <div class="nav-menu">
+                <a href="dashboard-rh.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-chart-pie"></i></span>
+    <span>Vue d'ensemble</span>
+</a>
+
+<a href="employees.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-users"></i></span>
+    <span>Employés</span>
+</a>
+
+<a href="rh-presence.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-clock"></i></span>
+    <span>Présence</span>
+</a>
+
+<a href="rh-departements.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-folder-tree"></i></span>
+    <span>Départements</span>
+</a>
+            </div>
+        </nav>
+
+        <nav class="sidebar-section">
+            <p class="section-title">Gestion RH</p>
+            <div class="nav-menu">
+                <a href="annonces-rh.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
+    <span>Annonces</span>
+</a>
+
+<a href="leaves.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
+    <span>Congés</span>
+</a>
+
+<a href="bulletins-rh.html" class="nav-link active">
+    <span class="nav-icon"><i class="fa-solid fa-file-invoice-dollar"></i></span>
+    <span>Bulletins de paie</span>
+</a>
+            </div>
+        </nav>
+
+        
+
+<a href="#" onclick="logout()" class="nav-link" style="color: #f87171;">
+    <span class="nav-icon"><i class="fa-solid fa-right-from-bracket"></i></span>
+    <span>Déconnexion</span>
+</a>
+            </div>
+        </nav>
+    </aside>
+        
+        <main class="main-wrapper">
+    
+    <header class="page-header">
+        <div>
+            <h1 class="page-title">
+                <i class="fa-solid fa-building"></i>
+                Gestion des Départements
+            </h1>
+            <p class="page-subtitle">Organisez votre structure d'entreprise</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn-primary" onclick="openModal()">
+                <i class="fa-solid fa-plus"></i>
+                Nouveau Département
+            </button>
+        </div>
+    </header>
+
+    
+    <section class="stats-grid">
+        <div class="stat-card blue">
+            <div class="stat-icon">
+                <i class="fa-solid fa-building"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number" id="totalCount">--</div>
+                <div class="stat-label">Total départements</div>
+            </div>
+        </div>
+
+        <div class="stat-card green">
+            <div class="stat-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number" id="activeCount">--</div>
+                <div class="stat-label">Actifs</div>
+            </div>
+        </div>
+
+        <div class="stat-card purple">
+            <div class="stat-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number" id="topDeptName">--</div>
+                <div class="stat-label">Département le plus grand</div>
+            </div>
+        </div>
+
+    </section>
+            
+            <section class="search-bar">
+                <div class="search-input-wrapper">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                    </svg>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Rechercher un département..."
+                        oninput="searchDepartments()"
+                    >
+                </div>
+            </section>
+
+            
+            <section class="departments-grid" id="departmentsGrid">
+                <div class="loading-state">
+                    <div class="spinner"></div>
+                    <p>Chargement des départements...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+   
+    <div id="formModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">➕ Nouveau Département</h2>
+                <button class="close-btn" onclick="closeFormModal()">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <form id="departmentForm" onsubmit="saveDepartment(event)">
+                    <input type="hidden" id="deptId">
+
+                    <div class="form-group">
+                        <label for="deptName">Nom du département *</label>
+                        <input 
+                            type="text" 
+                            id="deptName" 
+                            required 
+                            placeholder="Ex: Ressources Humaines"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="deptDescription">Description</label>
+                        <textarea 
+                            id="deptDescription" 
+                            rows="3"
+                            placeholder="Description du département..."
+                        ></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="deptManager">Responsable</label>
+                            <input 
+                                type="text" 
+                                id="deptManager" 
+                                placeholder="Ex: Marie Dubois"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="deptLocation">Localisation</label>
+                            <input 
+                                type="text" 
+                                id="deptLocation" 
+                                placeholder="Ex: Bâtiment A, 2ème"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="closeFormModal()">
+                            Annuler
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            💾 Enregistrer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+   
+    <div id="employeesModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="employeesModalTitle">👥 Employés du département</h2>
+                <button class="close-btn" onclick="closeEmployeesModal()">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div id="employeesList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../Controller/config.js"></script>
+    <script src="../Controller/i18n-theme.js"></script>
+    <script src="../Controller/rh-departements.js"></script>
+</body>
+</html>

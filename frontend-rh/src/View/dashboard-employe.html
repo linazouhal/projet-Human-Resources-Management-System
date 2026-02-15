@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRSystem - Tableau de bord</title>
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('user_theme') || 'auto';
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (savedTheme === 'dark' || (savedTheme === 'auto' && prefersDark)) {
+                document.documentElement.classList.add('dark-theme');
+            }
+        })();
+    </script>
+    <script src="../Controller/config.js"></script>
+    <script src="../Controller/auth-guard.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="../CSS/variables.css">
+    <link rel="stylesheet" href="../CSS/dashboard-employe.css">
+    <link rel="stylesheet" href="../CSS/dark-mode.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="logo-box">
+                <div class="logo-square">HR</div>
+                <h1 class="logo-title">HR<span>System</span></h1>
+            </div>
+
+            <div class="user-card-dark">
+                <div class="user-avatar" id="nav-avatar">--</div>
+                <div class="user-details">
+                    <h3 id="nav-name">Chargement...</h3>
+                    <p id="nav-role">Employé</p>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="dashboard-employe.html" class="nav-link active">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>Tableau de bord</span>
+                </a>
+
+                <a href="mes-informations.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>Mes informations</span>
+                </a>
+
+                <a href="mes conges.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>Mes congés</span>
+                </a>
+
+                <a href="mes-presences.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span>Présence</span>
+                </a>
+
+                <a href="mes-bulletins.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    <span>Bulletins</span>
+                </a>
+
+                <a href="annonces-employe.html" class="nav-link">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span>Annonces</span>
+                </a>
+
+                <div class="nav-divider"></div>
+                
+                <div class="sidebar-section">
+            <h3 class="section-title">COMPTE</h3>
+            <nav class="nav-menu">
+                <a href="parametre-employe.html" class="nav-link">
+                
+                    <span>Paramètres</span>
+                </a>
+                 <a href="#" onclick="logout()" class="nav-link logout-link" style="color: #ef4444;">
+                    
+                    <span>Déconnexion</span>
+                </a>
+            </nav>
+        </div>
+        </aside>
+
+        <main class="main-wrapper">
+            <header class="welcome-bar">
+                <div class="welcome-text">
+                    <h1 id="user-greeting">
+                        Bonjour ! <i data-lucide="hand"></i>
+                    </h1>
+                    <p>Voici l'activité de votre espace aujourd'hui.</p>
+                </div>
+            </header>
+
+            <section class="stats-grid">
+                <div class="stat-card blue">
+                    <div class="stat-info">
+                        <span class="stat-value" id="val-leaves">--</span>
+                        <span class="stat-desc">Congés restants</span>
+                    </div>
+                    <div class="stat-icon">
+                        <i data-lucide="calendar"></i>
+                    </div>
+                </div>
+                <div class="stat-card purple">
+                    <div class="stat-info">
+                        <span class="stat-value" id="val-hours">--h</span>
+                        <span class="stat-desc">Heures effectuées</span>
+                    </div>
+                    <div class="stat-icon">
+                        <i data-lucide="clock"></i>
+                    </div>
+                </div>
+                <div class="stat-card pink">
+                    <div class="stat-info">
+                        <span class="stat-value" id="val-pending">--</span>
+                        <span class="stat-desc">En attente</span>
+                    </div>
+                    <div class="stat-icon">
+                        <i data-lucide="file-text"></i>
+                    </div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-info">
+                        <span class="stat-value" id="val-rate">--%</span>
+                        <span class="stat-desc">Présence</span>
+                    </div>
+                    <div class="stat-icon">
+                        <i data-lucide="trending-up"></i>
+                    </div>
+                </div>
+            </section>
+
+            <section class="activity-box">
+                <div class="box-header">
+                    <h3>Activité récente</h3>
+                    <button class="btn-text">Voir tout</button>
+                </div>
+                <div id="activity-feed" class="activity-feed"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../Controller/i18n-theme.js"></script>
+    <script src="../Controller/dashboard-employe.js"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

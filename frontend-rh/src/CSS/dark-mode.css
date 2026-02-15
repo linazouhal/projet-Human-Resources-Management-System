@@ -1,0 +1,448 @@
+/* ===================================
+   🌓 MODE CLAIR / SOMBRE
+   ================================== */
+
+/* === MODE CLAIR (par défaut) === */
+
+/* === CONFIGURATION DES VARIABLES (VERSION FINALE) === */
+:root, body.light-theme {
+    --bg-main: #f8fafc;
+    --bg-white: #ffffff;
+    --text-dark: #0f172a;
+    --text-gray: #64748b;
+    --text-light: #94a3b8;
+    --border-color: #e2e8f0;
+    --border-hover: #cbd5e1;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+}
+
+
+/* À ajouter dans votre fichier CSS de mode sombre */
+body.dark-theme .pointage-section,
+body.dark-theme .stat-presence,
+body.dark-theme .calendar-view,
+body.dark-theme .historique-section {
+    background: var(--bg-white);
+    color: var(--text-dark);
+    border-color: var(--border-color);
+}
+
+body.dark-theme .status-today {
+    background: var(--bg-main);
+    border-color: var(--border-color);
+}
+
+body.dark-theme .calendar-day {
+    background: #334155;
+    color: var(--text-dark);
+}
+
+body.dark-theme .historique-table th {
+    border-bottom-color: var(--border-color);
+}
+
+/* Application prioritaire via la classe sur la racine HTML */
+html.dark-theme, body.dark-theme {
+    --bg-main: #0f172a;
+    --bg-white: #1e293b;
+    --text-dark: #f1f5f9;
+    --text-gray: #cbd5e1;
+    --text-light: #94a3b8;
+    --border-color: #334155;
+    --border-hover: #475569;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
+    --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.6);
+}
+
+/* Empêche les scrollbars blanches et les fonds vides lors du chargement */
+html.dark-theme { background-color: var(--bg-main); color: var(--text-dark); }
+
+/* --- TRANSITIONS --- */
+* {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* --- ÉLÉMENTS SPÉCIFIQUES --- */
+body.dark-theme .stat-card, 
+body.dark-theme .chart-section, 
+body.dark-theme .settings-section,
+body.dark-theme .modal-content {
+    background: var(--bg-white);
+    border-color: var(--border-color);
+}
+
+body.dark-theme input, 
+body.dark-theme select, 
+body.dark-theme textarea {
+    background: #0f172a;
+    border-color: var(--border-color);
+    color: var(--text-dark);
+}
+body, body.light-theme {
+    --bg-main: #f8fafc;
+    --bg-white: #ffffff;
+    --text-dark: #0f172a;
+    --text-gray: #64748b;
+    --text-light: #94a3b8;
+    --border-color: #e2e8f0;
+    --border-hover: #cbd5e1;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* === MODE SOMBRE === */
+body.dark-theme {
+    /* Backgrounds */
+    --bg-main: #0f172a;
+    --bg-white: #1e293b;
+    
+    /* Textes */
+    --text-dark: #f1f5f9;
+    --text-gray: #cbd5e1;
+    --text-light: #94a3b8;
+    
+    /* Bordures */
+    --border-color: #334155;
+    --border-hover: #475569;
+    
+    /* Ombres (plus prononcées) */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
+    --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.6);
+}
+
+/* === TRANSITIONS === */
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.main-wrapper,
+.stat-card,
+.chart-section,
+.settings-section,
+input,
+select,
+textarea,
+button {
+    transition: all 0.3s ease;
+}
+
+/* === MODE SOMBRE - ÉLÉMENTS SPÉCIFIQUES === */
+
+/* Main wrapper */
+body.dark-theme .main-wrapper {
+    background: var(--bg-main);
+}
+
+/* Cards */
+body.dark-theme .stat-card,
+body.dark-theme .chart-section,
+body.dark-theme .settings-section {
+    background: var(--bg-white);
+    border-color: var(--border-color);
+}
+
+/* Formulaires */
+body.dark-theme input,
+body.dark-theme select,
+body.dark-theme textarea {
+    background: #0f172a;
+    border-color: var(--border-color);
+    color: var(--text-dark);
+}
+
+body.dark-theme input:focus,
+body.dark-theme select:focus,
+body.dark-theme textarea:focus {
+    background: #0f172a;
+    border-color: var(--primary-purple);
+}
+
+body.dark-theme input::placeholder,
+body.dark-theme textarea::placeholder {
+    color: var(--text-light);
+}
+
+/* Boutons secondaires */
+body.dark-theme .btn-secondary {
+    background: #1e293b;
+    color: var(--text-dark);
+    border-color: var(--border-color);
+}
+
+body.dark-theme .btn-secondary:hover {
+    background: #334155;
+    border-color: var(--border-hover);
+}
+
+/* Search box */
+body.dark-theme .search-box input {
+    background: #1e293b;
+    border-color: var(--border-color);
+    color: var(--text-dark);
+}
+
+body.dark-theme .search-box svg {
+    color: var(--text-light);
+}
+
+/* Period selector */
+body.dark-theme .period-selector {
+    background: #1e293b;
+}
+
+body.dark-theme .period-btn {
+    color: var(--text-gray);
+}
+
+body.dark-theme .period-btn:hover {
+    background: #0f172a;
+    color: var(--text-dark);
+}
+
+/* Modal */
+body.dark-theme .modal-content {
+    background: #1e293b;
+    color: var(--text-dark);
+}
+
+body.dark-theme .modal-header {
+    border-bottom-color: var(--border-color);
+}
+
+body.dark-theme .modal-footer {
+    border-top-color: var(--border-color);
+}
+
+body.dark-theme .close-btn {
+    background: #0f172a;
+    color: var(--text-dark);
+}
+
+body.dark-theme .close-btn:hover {
+    background: #334155;
+}
+
+/* Toggle switches */
+body.dark-theme .toggle-label {
+    background: #334155;
+}
+
+body.dark-theme .toggle-slider {
+    background: white;
+}
+
+body.dark-theme input:checked + .toggle-label {
+    background: var(--gradient-primary);
+}
+
+/* Tabs */
+body.dark-theme .tab-btn {
+    color: var(--text-gray);
+}
+
+body.dark-theme .tab-btn:hover {
+    color: var(--text-dark);
+}
+
+body.dark-theme .tab-btn.active {
+    color: white;
+}
+
+/* Tables */
+body.dark-theme table {
+    background: #1e293b;
+}
+
+body.dark-theme th {
+    background: #0f172a;
+    color: var(--text-gray);
+}
+
+body.dark-theme td {
+    color: var(--text-dark);
+    border-bottom-color: var(--border-color);
+}
+
+body.dark-theme tr:hover {
+    background: #0f172a;
+}
+
+/* Notifications items */
+body.dark-theme .notification-item,
+body.dark-theme .preference-item {
+    background: #0f172a;
+    border-color: var(--border-color);
+}
+
+/* Feature cards */
+body.dark-theme .feature-card {
+    background: #0f172a;
+    border-color: var(--border-color);
+}
+
+/* Session items */
+body.dark-theme .session-item {
+    background: #0f172a;
+    border-color: var(--border-color);
+}
+
+/* Danger zone */
+body.dark-theme .danger-zone {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+body.dark-theme .danger-action {
+    border-color: var(--border-color);
+}
+
+/* Avatar preview */
+body.dark-theme .avatar-preview {
+    background: #0f172a;
+    border-color: var(--border-color);
+}
+
+body.dark-theme .avatar-placeholder {
+    background: var(--gradient-primary);
+}
+
+/* Help text */
+body.dark-theme .help-text {
+    color: var(--text-light);
+}
+
+/* Stat trends */
+body.dark-theme .stat-trend {
+    background: rgba(16, 185, 129, 0.2);
+}
+
+body.dark-theme .stat-trend.down {
+    background: rgba(239, 68, 68, 0.2);
+}
+
+/* Skeleton loader */
+body.dark-theme .skeleton {
+    background: linear-gradient(
+        90deg,
+        #1e293b 25%,
+        #334155 50%,
+        #1e293b 75%
+    );
+    background-size: 200% 100%;
+}
+
+/* Scrollbar (mode sombre) */
+body.dark-theme::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+
+body.dark-theme::-webkit-scrollbar-thumb {
+    background: #334155;
+}
+
+body.dark-theme::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+/* Status badges */
+body.dark-theme .status-paid {
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+}
+
+body.dark-theme .status-pending {
+    background: rgba(251, 191, 36, 0.2);
+    color: #fbbf24;
+}
+
+/* === AMÉLIORATION CONTRASTE MODE SOMBRE === */
+
+/* Textes sur gradients restent lisibles */
+body.dark-theme .stat-value,
+body.dark-theme .chart-title,
+body.dark-theme .page-title {
+    filter: brightness(1.1);
+}
+/* Icons avec fond */
+body.dark-theme .stat-icon {
+    opacity: 0.9;
+}
+
+/* Hover effects plus visibles */
+body.dark-theme .nav-link:hover {
+    background: rgba(139, 92, 246, 0.15);
+}
+
+body.dark-theme .stat-card:hover {
+    border-color: var(--primary-purple);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 
+                0 0 20px rgba(139, 92, 246, 0.2);
+}
+
+/* === INDICATEUR DE THÈME === */
+
+.theme-indicator {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--bg-white);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-gray);
+    z-index: 9999;
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+body.dark-theme .theme-indicator {
+    display: block;
+}
+
+.theme-indicator::before {
+    content: '🌙 Mode Sombre';
+}
+
+body.light-theme .theme-indicator::before {
+    content: '☀️ Mode Clair';
+}
+
+/* === TRANSITIONS DOUCES === */
+
+* {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
+}
+
+/* Éviter les transitions sur les éléments interactifs */
+button,
+a,
+input,
+select,
+textarea {
+    transition-property: all;
+}
+
+/* === PRINT (toujours clair) === */
+
+@media print {
+    body.dark-theme {
+        --bg-main: #ffffff;
+        --bg-white: #ffffff;
+        --text-dark: #000000;
+        --text-gray: #666666;
+        --border-color: #e0e0e0;
+    }
+}

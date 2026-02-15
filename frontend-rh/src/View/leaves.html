@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Congés - HR System</title>
+    <script src="../Controller/auth-guard.js"></script>
+    <link rel="stylesheet" href="../CSS/variables.css">
+    <link rel="stylesheet" href="../CSS/dashboard-rh.css">
+    <link rel="stylesheet" href="../CSS/leaves.css">
+    <link rel="stylesheet" href="../CSS/side-barre.css">
+    <link rel="stylesheet" href="../CSS/fix-clicks.css">
+    <link rel="stylesheet" href="../CSS/dark-mode.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+    <div class="app-layout">
+       
+        <aside class="sidebar">
+        <div class="logo-box">
+            <div class="logo-square">
+                <span class="logo-letters">HR</span>
+            </div>
+            <h1 class="logo-title">HR<span class="logo-system">System</span></h1>
+        </div>
+        
+        <nav class="sidebar-section">
+            <p class="section-title">Menu Principal</p>
+            <div class="nav-menu">
+                <a href="dashboard-rh.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-chart-pie"></i></span>
+    <span>Vue d'ensemble</span>
+</a>
+
+<a href="employees.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-users"></i></span>
+    <span>Employés</span>
+</a>
+
+<a href="rh-presence.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-clock"></i></span>
+    <span>Présence</span>
+</a>
+
+<a href="rh-departements.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-folder-tree"></i></span>
+    <span>Départements</span>
+</a>
+            </div>
+        </nav>
+
+        <nav class="sidebar-section">
+            <p class="section-title">Gestion RH</p>
+            <div class="nav-menu">
+                <a href="annonces-rh.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
+    <span>Annonces</span>
+</a>
+
+<a href="leaves.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
+    <span>Congés</span>
+</a>
+
+<a href="bulletins-rh.html" class="nav-link active">
+    <span class="nav-icon"><i class="fa-solid fa-file-invoice-dollar"></i></span>
+    <span>Bulletins de paie</span>
+</a>
+            </div>
+        </nav>
+
+<a href="#" onclick="logout()" class="nav-link" style="color: #f87171;">
+    <span class="nav-icon"><i class="fa-solid fa-right-from-bracket"></i></span>
+    <span>Déconnexion</span>
+</a>
+            </div>
+        </nav>
+    </aside>
+
+
+      
+    <main class="main-wrapper">
+  
+    <header class="page-header">
+        <div>
+            <h1 class="page-title">
+                <i class="fa-solid fa-calendar-days"></i>
+                Gestion des Congés
+            </h1>
+            <p class="page-subtitle">Traitez les demandes de congés des employés</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn-export" onclick="exportToExcel()">
+                <i class="fa-solid fa-file-excel"></i>
+                Exporter Excel
+            </button>
+        </div>
+    </header>
+
+    
+    <section class="stats-grid">
+        <div class="stat-card yellow">
+            <div class="stat-icon">
+                <i class="fa-solid fa-hourglass-half"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number" id="pendingCount">--</div>
+                <div class="stat-label">En attente</div>
+            </div>
+        </div>
+
+        <div class="stat-card green">
+            <div class="stat-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number" id="approvedCount">--</div>
+                <div class="stat-label">Approuvés</div>
+            </div>
+        </div>
+
+        <div class="stat-card red">
+            <div class="stat-icon">
+                <i class="fa-solid fa-circle-xmark"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number" id="rejectedCount">--</div>
+                <div class="stat-label">Refusés</div>
+            </div>
+        </div>
+
+        <div class="stat-card blue">
+            <div class="stat-icon">
+                <i class="fa-solid fa-clipboard-list"></i>
+            </div>
+            <div class="stat-content">
+                <div class="stat-number" id="totalCount">--</div>
+                <div class="stat-label">Total demandes</div>
+            </div>
+        </div>
+    </section>
+
+           
+<section class="filters-bar">
+    <div class="filter-group">
+        <label>
+            <i class="fa-solid fa-clipboard-list"></i>
+            Statut
+        </label>
+        <select id="statusFilter" class="fa-select" onchange="applyFilters()">
+            <option value="">Tous les statuts</option>
+            <option value="pending">&#xf252; En attente</option>
+            <option value="approved">&#xf00c; Approuvés</option>
+            <option value="rejected">&#xf00d; Refusés</option>
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <label>
+            <i class="fa-solid fa-tags"></i>
+            Type
+        </label>
+        <select id="typeFilter" class="fa-select" onchange="applyFilters()">
+            <option value="">Tous les types</option>
+            <option value="paid">&#xf5ca; Congé payé</option>
+            <option value="sick">&#xf481; Maladie</option>
+            <option value="maternity">&#xf77d; Maternité</option>
+            <option value="unpaid">&#xf071; Sans solde</option>
+        </select>
+    </div>
+
+
+                <div class="filter-group">
+    <label><i class="fa-solid fa-magnifying-glass"></i> Recherche</label>
+    <input 
+        type="text" 
+        id="searchInput" 
+        placeholder="Nom employé..." 
+        oninput="applyFilters()"
+    >
+</div>
+
+<button class="btn-reset" onclick="resetFilters()">
+    <i class="fa-solid fa-arrows-rotate"></i> Réinitialiser
+</button>
+</section>
+
+           
+            <section class="leaves-table-section">
+                <table class="leaves-table">
+                    <thead>
+                        <tr>
+                            <th>Employé</th>
+                            <th>Type</th>
+                            <th>Dates</th>
+                            <th>Jours</th>
+                            <th>Demandé le</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leavesTableBody">
+                        <tr>
+                            <td colspan="7" class="loading-cell">
+                                <div class="spinner"></div>
+                                Chargement des demandes...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    
+    <div id="detailsModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>📋 Détails de la demande</h2>
+                <button class="close-btn" onclick="closeDetailsModal()">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <span class="detail-label">Employé</span>
+                        <span class="detail-value" id="detail-employee">--</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Type</span>
+                        <span class="detail-value" id="detail-type">--</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Date début</span>
+                        <span class="detail-value" id="detail-start">--</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Date fin</span>
+                        <span class="detail-value" id="detail-end">--</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Nombre de jours</span>
+                        <span class="detail-value" id="detail-days">--</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Statut</span>
+                        <span class="detail-value" id="detail-status">--</span>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>💬 Motif de la demande</h3>
+                    <p id="detail-reason" class="reason-text">--</p>
+                </div>
+
+                <div class="detail-section" id="responseSection" style="display: none;">
+                    <h3>📝 Réponse RH</h3>
+                    <p id="detail-response" class="response-text">--</p>
+                </div>
+
+                <div class="detail-section" id="actionSection">
+                    <h3>⚡ Actions</h3>
+                    <div class="action-buttons">
+                        <button class="btn-approve" onclick="approveLeave()">
+                            ✅ Approuver
+                        </button>
+                        <button class="btn-reject" onclick="rejectLeave()">
+                            ❌ Refuser
+                        </button>
+                    </div>
+
+                    <div class="response-form" style="margin-top: 1.5rem;">
+                        <label>📝 Réponse (optionnel)</label>
+                        <textarea 
+                            id="hrResponse" 
+                            rows="3" 
+                            placeholder="Ajoutez un commentaire..."
+                        ></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../Controller/config.js"></script>
+    <script src="../Controller/i18n-theme.js"></script>
+    <script src="../Controller/leaves.js"></script>
+</body>
+</html>

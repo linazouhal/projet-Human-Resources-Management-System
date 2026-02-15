@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRSystem - Console Administrateur</title>
+    <script src="../Controller/auth-guard.js"></script>
+    <script src="../Controller/config.js"></script>
+    <link rel="stylesheet" href="../CSS/variables.css">
+    <link rel="stylesheet" href="../CSS/dashboard-rh.css">
+    <link rel="stylesheet" href="../CSS/side-barre.css">
+    <link rel="stylesheet" href="../CSS/dark-mode.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+     <aside class="sidebar">
+        <div class="logo-box">
+            <div class="logo-square">
+                <span class="logo-letters">HR</span>
+            </div>
+            <h1 class="logo-title">HR<span class="logo-system">System</span></h1>
+        </div>
+        
+        <nav class="sidebar-section">
+            <p class="section-title">Menu Principal</p>
+            <div class="nav-menu">
+                <a href="dashboard-rh.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-chart-pie"></i></span>
+    <span>Vue d'ensemble</span>
+</a>
+
+<a href="employees.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-users"></i></span>
+    <span>Employés</span>
+</a>
+
+<a href="rh-presence.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-clock"></i></span>
+    <span>Présence</span>
+</a>
+
+<a href="rh-departements.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-folder-tree"></i></span>
+    <span>Départements</span>
+</a>
+            </div>
+        </nav>
+
+        <nav class="sidebar-section">
+            <p class="section-title">Gestion RH</p>
+            <div class="nav-menu">
+                <a href="annonces-rh.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
+    <span>Annonces</span>
+</a>
+
+<a href="leaves.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
+    <span>Congés</span>
+</a>
+
+<a href="bulletins-rh.html" class="nav-link active">
+    <span class="nav-icon"><i class="fa-solid fa-file-invoice-dollar"></i></span>
+    <span>Bulletins de paie</span>
+</a>
+            </div>
+        </nav>
+
+       
+
+<a href="#" onclick="logout()" class="nav-link" style="color: #f87171;">
+    <span class="nav-icon"><i class="fa-solid fa-right-from-bracket"></i></span>
+    <span>Déconnexion</span>
+</a>
+            </div>
+        </nav>
+    </aside>
+
+    <main class="main-wrapper">
+        <header class="page-header">
+            <div class="header-left">
+                <h1>Tableau de bord RH</h1>
+                <p class="header-subtitle">État de l'organisation pour <strong id="currentDateDisplay">...</strong></p>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <input type="text" placeholder="Rechercher un employé...">
+                </div>
+                <button class="btn-icon-bg" id="notifBtn">
+                    <span>🔔</span>
+                    <span class="badge" id="notifBadge" style="display: none;">0</span>
+                </button>
+                <div class="user-avatar-gradient" id="nav-avatar" title="Admin Profil">AD</div>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+    <div class="stat-card purple">
+        <div class="stat-header">
+            <div class="stat-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+            <div class="stat-trend" id="trendEmployees">+0%</div>
+        </div>
+        <p class="stat-label">Total Employés</p>
+        <div class="stat-value" id="totalEmployees">--</div>
+    </div>
+
+    <div class="stat-card blue">
+        <div class="stat-header">
+            <div class="stat-icon">
+                <i class="fa-solid fa-building"></i>
+            </div>
+        </div>
+        <p class="stat-label">Départements</p>
+        <div class="stat-value" id="totalDepts">--</div>
+    </div>
+
+    <div class="stat-card pink">
+        <div class="stat-header">
+            <div class="stat-icon">
+                <i class="fa-solid fa-calendar-days"></i>
+            </div>
+        </div>
+        <p class="stat-label">Congés à valider</p>
+        <div class="stat-value" id="pendingLeaves">--</div>
+    </div>
+
+    
+</section>
+
+<section class="chart-section">
+    <div class="chart-header">
+        <h3 class="chart-title">
+            <i class="fa-solid fa-chart-line"></i>
+            Croissance de l'effectif
+        </h3>
+        <div class="period-selector">
+            <button class="period-btn" data-period="day" onclick="changePeriod(event, 'day')">
+                Jour
+            </button>
+            <button class="period-btn active" data-period="month" onclick="changePeriod(event, 'month')">
+                Mois
+            </button>
+            <button class="period-btn" data-period="year" onclick="changePeriod(event, 'year')">
+                Année
+            </button>
+        </div>
+    </div>
+    <div class="chart-canvas">
+        <canvas id="growthChart"></canvas>
+    </div>
+</section>
+    </main>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../Controller/i18n-theme.js"></script>
+    <script src="../Controller/dashboard-rh.js"></script>
+</body>
+</html>

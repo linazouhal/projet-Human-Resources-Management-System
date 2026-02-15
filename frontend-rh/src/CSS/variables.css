@@ -1,0 +1,285 @@
+/* 1. LES VARIABLES PAR DÉFAUT (MODE CLAIR) */
+:root {
+    /* Couleurs de fond */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f4f7f6;
+    --bg-card: #ffffff;
+    
+    /* Couleurs de texte */
+    --text-main: #2c3e50;
+    --text-muted: #7f8c8d;
+    
+    /* Éléments de l'interface */
+    --sidebar-bg: #1e293b;
+    --sidebar-text: #ffffff;
+    --accent: #3b82f6; /* Bleu pro */
+    --border-color: #e2e8f0;
+}
+
+/* 2. LES VARIABLES POUR LE MODE SOMBRE */
+[data-theme="dark"] {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-card: #1e293b;
+    
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    
+    --sidebar-bg: #020617;
+    --sidebar-text: #f1f5f9;
+    --accent: #60a5fa;
+    --border-color: #334155;
+}
+
+/* ============================================
+   VARIABLES CSS - HR SYSTEM
+   Thème: Bleu Mauve Rose Professionnel
+   ============================================ */
+
+:root {
+    /* === PALETTE PRINCIPALE === */
+    --color-primary: #6366f1;           /* Indigo vif */
+    --color-primary-light: #818cf8;     /* Indigo clair */
+    --color-primary-dark: #4f46e5;      /* Indigo foncé */
+    --color-primary-glow: rgba(99, 102, 241, 0.25);
+    
+    --color-secondary: #a855f7;         /* Violet/Mauve */
+    --color-secondary-light: #c084fc;
+    --color-secondary-dark: #9333ea;
+    
+    --color-accent: #ec4899;            /* Rose/Pink */
+    --color-accent-light: #f472b6;
+    --color-accent-dark: #db2777;
+    
+    --color-tertiary: #06b6d4;          /* Cyan/Turquoise */
+    --color-tertiary-light: #22d3ee;
+    
+    /* === GRADIENTS SIGNATURE === */
+    --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-secondary: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+    --gradient-accent: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+    --gradient-cosmic: linear-gradient(135deg, #4f46e5 0%, #a855f7 50%, #ec4899 100%);
+    --gradient-aurora: linear-gradient(135deg, #06b6d4 0%, #6366f1 50%, #a855f7 100%);
+    --gradient-sunset: linear-gradient(135deg, #ec4899 0%, #f97316 100%);
+    
+    /* === BACKGROUNDS === */
+    --bg-primary: #fafbfd;
+    --bg-secondary: #f4f6f9;
+    --bg-tertiary: #e8ecf1;
+    --bg-card: #ffffff;
+    --bg-elevated: #ffffff;
+    --bg-hover: #f8fafc;
+    
+    /* === TEXTES === */
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-tertiary: #94a3b8;
+    --text-inverse: #ffffff;
+    --text-muted: #cbd5e1;
+    
+    /* === BORDURES === */
+    --border-color: #e2e8f0;
+    --border-color-light: #f1f5f9;
+    --border-color-dark: #cbd5e1;
+    --border-color-focus: var(--color-primary);
+    
+    /* === OMBRES PROFESSIONNELLES === */
+    --shadow-xs: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+    --shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.08), 0 1px 2px -1px rgba(15, 23, 42, 0.08);
+    --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.1), 0 4px 6px -4px rgba(15, 23, 42, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
+    --shadow-2xl: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+    --shadow-glow: 0 0 30px rgba(99, 102, 241, 0.3);
+    --shadow-glow-pink: 0 0 30px rgba(236, 72, 153, 0.3);
+    --shadow-card: 0 4px 20px rgba(99, 102, 241, 0.08);
+    
+    /* === ESPACEMENTS === */
+    --spacing-xs: 0.25rem;   /* 4px */
+    --spacing-sm: 0.5rem;    /* 8px */
+    --spacing-md: 1rem;      /* 16px */
+    --spacing-lg: 1.5rem;    /* 24px */
+    --spacing-xl: 2rem;      /* 32px */
+    --spacing-2xl: 3rem;     /* 48px */
+    --spacing-3xl: 4rem;     /* 64px */
+    
+    /* === RAYONS === */
+    --radius-sm: 0.375rem;   /* 6px */
+    --radius-md: 0.5rem;     /* 8px */
+    --radius-lg: 0.75rem;    /* 12px */
+    --radius-xl: 1rem;       /* 16px */
+    --radius-2xl: 1.5rem;    /* 24px */
+    --radius-full: 9999px;
+    
+    /* === TYPOGRAPHIE === */
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-display: 'Poppins', 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    
+    --font-size-xs: 0.75rem;     /* 12px */
+    --font-size-sm: 0.875rem;    /* 14px */
+    --font-size-base: 1rem;      /* 16px */
+    --font-size-lg: 1.125rem;    /* 18px */
+    --font-size-xl: 1.25rem;     /* 20px */
+    --font-size-2xl: 1.5rem;     /* 24px */
+    --font-size-3xl: 1.875rem;   /* 30px */
+    --font-size-4xl: 2.25rem;    /* 36px */
+    
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    
+    /* === TRANSITIONS === */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: 400ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
+    /* === Z-INDEX === */
+    --z-base: 0;
+    --z-dropdown: 1000;
+    --z-sticky: 1020;
+    --z-fixed: 1030;
+    --z-modal-backdrop: 1040;
+    --z-modal: 1050;
+    --z-popover: 1060;
+    --z-tooltip: 1070;
+    
+    /* === STATUT COULEURS === */
+    --color-success: #10b981;
+    --color-success-light: #34d399;
+    --color-success-bg: #ecfdf5;
+    
+    --color-warning: #f59e0b;
+    --color-warning-light: #fbbf24;
+    --color-warning-bg: #fffbeb;
+    
+    --color-danger: #ef4444;
+    --color-danger-light: #f87171;
+    --color-danger-bg: #fef2f2;
+    
+    --color-info: #3b82f6;
+    --color-info-light: #60a5fa;
+    --color-info-bg: #eff6ff;
+    
+    /* === GLASSMORPHISM === */
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    --glass-backdrop: blur(12px);
+    
+    /* === SIDEBAR === */
+    --sidebar-width: 280px;
+    --sidebar-bg: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    --sidebar-text: #e2e8f0;
+    --sidebar-text-muted: #94a3b8;
+    --sidebar-hover-bg: rgba(99, 102, 241, 0.1);
+    --sidebar-active-bg: rgba(99, 102, 241, 0.15);
+    --sidebar-border: rgba(226, 232, 240, 0.1);
+}
+
+/* === DARK MODE === */
+.dark-theme {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-tertiary: #334155;
+    --bg-card: #1e293b;
+    --bg-elevated: #334155;
+    --bg-hover: #334155;
+    
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-tertiary: #94a3b8;
+    --text-muted: #64748b;
+    
+    --border-color: #334155;
+    --border-color-light: #475569;
+    --border-color-dark: #1e293b;
+    
+    --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+    --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+    
+    --glass-bg: rgba(30, 41, 59, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+/* === ANIMATIONS KEYFRAMES === */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(99, 102, 241, 0.6);
+    }
+}

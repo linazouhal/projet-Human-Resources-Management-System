@@ -1,0 +1,708 @@
+/* ============================================ 
+   PAYSLIPS TABLE - COHÉRENT AVEC HTML/JS 
+   ============================================ */
+
+.payslips-table {
+    width: 100%;
+    border-collapse: collapse; /* Assurez-vous que les bordures ne se chevauchent pas */
+}
+
+.payslips-table thead {
+    background: linear-gradient(135deg, rgba(157, 78, 221, 0.08), rgba(255, 107, 157, 0.08));
+    backdrop-filter: blur(10px);
+    position: relative;
+    width: 100%;
+    table-layout: fixed; /* Fixe la largeur des colonnes */
+}
+
+.payslips-table thead::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--gradient-luxury);
+    box-shadow: 0 0 15px rgba(157, 78, 221, 0.2);
+}
+
+.payslips-table th,
+.payslips-table td {
+    padding: 1.5rem;
+    text-align: left; /* Aligner le texte à gauche pour une meilleure lisibilité */
+    font-size: 0.95rem; /* Ajustez la taille de la police */
+}
+
+.payslips-table td {
+    border-bottom: 1px solid rgba(157, 78, 221, 0.08); /* Séparateur entre les lignes */
+}
+
+/* Styles supplémentaires pour le contenu des cellules */
+.payslips-table td {
+    vertical-align: middle; /* Aligner verticalement le contenu */
+    color: var(--text-primary); /* Couleur du texte */
+}
+
+/* Styles pour le bouton d'action, cibler pour réduire le décalage */
+.payslips-table .actions {
+    text-align: center; /* Center pour le contenu des actions */
+}
+
+/* Responsive design pour le tableau */
+@media (max-width: 768px) {
+    .payslips-table th,
+    .payslips-table td {
+        font-size: 0.85rem; /* Réduction de la taille de la police sur les petits écrans */
+        padding: 1rem; /* Ajustez le padding */
+    }
+}
+
+/* ============================================ 
+   BULLETINS DE PAIE - LIGHT GLASSMORPHISM 
+   Theme: Rose/Bleu/Violet Clair 
+   VERSION FINALE COHÉRENTE AVEC HTML/JS 
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --gradient-luxury: linear-gradient(135deg, #FF4D7D 0%, #9D4EDD 50%, #4A90E2 100%);
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(157, 78, 221, 0.25);
+    --shadow-glow: 0 8px 32px rgba(157, 78, 221, 0.12);
+    --shadow-3d: 0 20px 60px rgba(157, 78, 221, 0.15);
+    --text-primary: #1F2937;
+    --text-secondary: #6366F1;
+}
+
+body {
+    background: linear-gradient(135deg, #F8F7FF 0%, #FFF5F8 50%, #F0F4FF 100%);
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ============================================ 
+   STATS GRID - GLASSMORPHISM CARDS 
+   ============================================ */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 24px;
+    padding: 2rem;
+    border: 1.5px solid var(--glass-border);
+    box-shadow: var(--shadow-3d);
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    position: relative;
+    overflow: hidden;
+    animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+}
+
+.stat-card.purple::before {
+    background: linear-gradient(135deg, rgba(157, 78, 221, 0.08), transparent);
+}
+
+.stat-card.blue::before {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), transparent);
+}
+
+.stat-card.pink::before {
+    background: linear-gradient(135deg, rgba(255, 77, 125, 0.08), transparent);
+}
+
+.stat-card.green::before {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), transparent);
+}
+
+.stat-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 30px 70px rgba(157, 78, 221, 0.25);
+}
+
+.stat-card:hover::before {
+    opacity: 1;
+}
+
+.stat-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+    backdrop-filter: blur(10px);
+    border: 1.5px solid;
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.stat-card.purple .stat-icon {
+    background: rgba(157, 78, 221, 0.15);
+    border-color: rgba(157, 78, 221, 0.3);
+    color: #9D4EDD;
+}
+
+.stat-card.blue .stat-icon {
+    background: rgba(37, 99, 235, 0.15);
+    border-color: rgba(37, 99, 235, 0.3);
+    color: #2563EB;
+}
+
+.stat-card.pink .stat-icon {
+    background: rgba(255, 77, 125, 0.15);
+    border-color: rgba(255, 77, 125, 0.3);
+    color: #FF4D7D;
+}
+
+.stat-card.green .stat-icon {
+    background: rgba(16, 185, 129, 0.15);
+    border-color: rgba(16, 185, 129, 0.3);
+    color: #10B981;
+}
+
+.stat-card:hover .stat-icon {
+    transform: scale(1.15) rotate(5deg);
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: rgba(31, 41, 55, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.75rem;
+}
+
+.stat-value {
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    line-height: 1;
+}
+
+.stat-card.purple .stat-value {
+    background: linear-gradient(135deg, #9D4EDD, #B794F6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.stat-card.blue .stat-value {
+    background: linear-gradient(135deg, #2563EB, #3B82F6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.stat-card.pink .stat-value {
+    background: linear-gradient(135deg, #FF4D7D, #FF6B9D);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.stat-card.green .stat-value {
+    background: linear-gradient(135deg, #10B981, #34D399);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.stat-subtitle {
+    font-size: 0.8rem;
+    color: rgba(99, 102, 241, 0.6);
+    font-weight: 500;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================ 
+   FILTERS BAR - GLASSMORPHISM 
+   ============================================ */
+
+.filters-bar {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 24px;
+    padding: 2rem;
+    border: 1.5px solid var(--glass-border);
+    box-shadow: var(--shadow-3d);
+    margin-bottom: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    animation-delay: 0.1s;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.filter-group label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.filter-group label i {
+    color: var(--text-secondary);
+}
+
+.filter-group select,
+.filter-group input {
+    padding: 0.875rem 1.25rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid var(--glass-border);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-family: 'Inter', sans-serif;
+}
+
+.filter-group select:focus,
+.filter-group input:focus {
+    outline: none;
+    border-color: rgba(157, 78, 221, 0.5);
+    box-shadow: 0 0 0 4px rgba(157, 78, 221, 0.1);
+    transform: translateY(-2px);
+}
+
+.filter-group input::placeholder {
+    color: rgba(99, 102, 241, 0.5);
+}
+
+/* ============================================ 
+   TABLE CONTAINER - 3D GLASS 
+   ============================================ */
+
+.table-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: var(--shadow-3d);
+    border: 1.5px solid var(--glass-border);
+    animation: slideUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    animation-delay: 0.2s;
+    position: relative;
+}
+
+.table-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(157, 78, 221, 0.02), transparent);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.table-container:hover::before {
+    opacity: 1;
+}
+
+/* ============================================ 
+   EMPLOYEE CELL - 3D AVATAR (COHÉRENT JS) 
+   ============================================ */
+
+.employee-cell {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.employee-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 9999px;
+    background: var(--gradient-luxury);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+    box-shadow: 0 8px 24px rgba(157, 78, 221, 0.25), inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    position: relative;
+}
+
+.employee-avatar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3), transparent);
+    border-radius: inherit;
+}
+
+.payslips-table tbody tr:hover .employee-avatar {
+    transform: scale(1.15) rotate(5deg);
+    box-shadow: 0 12px 32px rgba(157, 78, 221, 0.35), 0 0 30px rgba(255, 107, 157, 0.25);
+}
+
+.employee-name {
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+    transition: all 0.4s;
+}
+
+.payslips-table tbody tr:hover .employee-name {
+    color: #FF4D7D;
+    text-shadow: 0 0 10px rgba(255, 77, 125, 0.2);
+}
+
+.employee-position {
+    font-size: 0.85rem;
+    color: rgba(99, 102, 241, 0.6);
+}
+
+/* ============================================ 
+   AMOUNTS - COHÉRENT JS 
+   ============================================ */
+
+.amount {
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-align: right;
+}
+
+.amount.strong {
+    background: linear-gradient(135deg, #10B981, #34D399);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    font-weight: 800;
+    font-size: 1.15rem;
+}
+
+/* ============================================ 
+   STATUS BADGES - COHÉRENT JS 
+   ============================================ */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(10px);
+    border: 1.5px solid;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    white-space: nowrap;
+}
+
+.status-badge::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(0.9);
+    }
+}
+
+.status-badge.status-pending,
+.status-pending {
+    background: rgba(251, 146, 60, 0.12);
+    color: #EA580C;
+    border-color: rgba(251, 146, 60, 0.25);
+}
+
+.status-badge.status-sent,
+.status-sent {
+    background: rgba(37, 99, 235, 0.12);
+    color: #2563EB;
+    border-color: rgba(37, 99, 235, 0.25);
+}
+
+.status-badge.status-paid,
+.status-paid {
+    background: rgba(16, 185, 129, 0.12);
+    color: #10B981;
+    border-color: rgba(16, 185, 129, 0.25);
+}
+
+/* ============================================ 
+   ACTION BUTTONS - COHÉRENT JS 
+   ============================================ */
+
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.btn-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid var(--glass-border);
+    cursor: pointer;
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.btn-icon:hover {
+    transform: scale(1.15) translateY(-2px);
+    box-shadow: 0 8px 20px rgba(157, 78, 221, 0.15);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem !important;
+}
+
+.loading-spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid rgba(157, 78, 221, 0.1);
+    border-top-color: #9D4EDD;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.empty-state p {
+    color: rgba(99, 102, 241, 0.7);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* ============================================ 
+   MODAL - GLASSMORPHISM 
+   ============================================ */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(31, 41, 55, 0.5);
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    position: relative;
+    background: var(--glass-bg);
+    backdrop-filter: blur(30px) saturate(180%);
+    border-radius: 32px;
+    border: 1.5px solid var(--glass-border);
+    box-shadow: 0 30px 80px rgba(157, 78, 221, 0.25);
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow: hidden;
+    animation: modalSlideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-body {
+    padding: 2.5rem;
+    overflow-y: auto;
+    max-height: calc(90vh - 180px);
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem;
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 0.875rem 1.75rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer !important;
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    border: 1.5px solid;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: 'Inter', sans-serif;
+}
+
+.btn-secondary {
+    background: #f0f0f0; /* Couleur claire pour le bouton d'annulation */
+    color: #333;
+}
+
+.btn-primary {
+    background: var(--gradient-luxury); /* Couleur dégradée pour le bouton générer */
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(157, 78, 221, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px) scale(1.05);
+}
+
+/* ============================================ 
+   FIX CLICKS - CORRECTIONS UNIVERSELLES 
+   ============================================ */
+
+*::before,
+*::after {
+    pointer-events: none !important;
+}
+
+button,
+a,
+select,
+input,
+textarea,
+.btn-primary,
+.btn-secondary,
+.close-btn,
+.modal-footer {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    position: relative;
+    z-index: 100 !important;
+}
+
+input,
+textarea,
+select {
+    cursor: text !important;
+}
+
+button,
+a,
+.btn-primary,
+.btn-secondary {
+    cursor: pointer !important;
+}
+
+/* ============================================ 
+   RESPONSIVE 
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .payslips-table th,
+    .payslips-table td {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filters-bar {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-footer {
+        flex-direction: column; /* Forcer les boutons à s'empiler sur petits écrans */
+        align-items: flex-start; /* Alignement approprié */
+    }
+}
+
+@media (max-width: 480px) {
+    .stat-value {
+        font-size: 1.75rem;
+    }
+
+    .modal-body {
+        padding: 1.5rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.9rem;
+    }
+}

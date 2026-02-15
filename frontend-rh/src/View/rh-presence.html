@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRSystem - Gestion des Présences</title>
+
+    <link rel="stylesheet" href="../CSS/variables.css">
+    <link rel="stylesheet" href="../CSS/dashboard-rh.css">
+    <link rel="stylesheet" href="../CSS/rh-presence.css">
+    <link rel="stylesheet" href="../CSS/side-barre.css">
+    <link rel="stylesheet" href="../CSS/fix-clicks.css">
+    <link rel="stylesheet" href="../CSS/dark-mode.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+    
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('user_theme') || 'auto';
+            if (savedTheme === 'dark' || (savedTheme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark-theme');
+            }
+        })();
+    </script>
+</head>
+<body>
+
+    <div class="app-layout">
+        
+        <aside class="sidebar">
+        <div class="logo-box">
+            <div class="logo-square">
+                <span class="logo-letters">HR</span>
+            </div>
+            <h1 class="logo-title">HR<span class="logo-system">System</span></h1>
+        </div>
+        
+        <nav class="sidebar-section">
+            <p class="section-title">Menu Principal</p>
+            <div class="nav-menu">
+                <a href="dashboard-rh.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-chart-pie"></i></span>
+    <span>Vue d'ensemble</span>
+</a>
+
+<a href="employees.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-users"></i></span>
+    <span>Employés</span>
+</a>
+
+<a href="rh-presence.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-clock"></i></span>
+    <span>Présence</span>
+</a>
+
+<a href="rh-departements.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-folder-tree"></i></span>
+    <span>Départements</span>
+</a>
+            </div>
+        </nav>
+
+        <nav class="sidebar-section">
+            <p class="section-title">Gestion RH</p>
+            <div class="nav-menu">
+                <a href="annonces-rh.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
+    <span>Annonces</span>
+</a>
+
+<a href="leaves.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
+    <span>Congés</span>
+</a>
+
+<a href="bulletins-rh.html" class="nav-link active">
+    <span class="nav-icon"><i class="fa-solid fa-file-invoice-dollar"></i></span>
+    <span>Bulletins de paie</span>
+</a>
+            </div>
+        </nav>
+
+        <nav class="sidebar-section" style="margin-top: auto;">
+            <p class="section-title">Système</p>
+            <div class="nav-menu">
+                <a href="parametre-rh.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-gear"></i></span>
+    <span>Paramètres</span>
+</a>
+
+<a href="#" onclick="logout()" class="nav-link" style="color: #f87171;">
+    <span class="nav-icon"><i class="fa-solid fa-right-from-bracket"></i></span>
+    <span>Déconnexion</span>
+</a>
+            </div>
+        </nav>
+    </aside>
+
+
+        <main class="main-wrapper">
+            <header class="page-header">
+                <div class="header-left">
+                    <h1>Présences</h1>
+                    <p class="header-subtitle">Suivi du pointage en temps réel des effectifs</p>
+                </div>
+
+                <div class="header-right">
+                    <div class="presence-filter-box">
+                        <span class="filter-label">Date :</span>
+                        <input type="date" id="dateFilter" class="custom-date-input">
+                    </div>
+                </div>
+            </header>
+<section class="presence-stats-grid">
+    <div class="p-stat-card border-green">
+        <div class="p-stat-icon">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div class="p-stat-info">
+            <span class="p-stat-label">Présents</span>
+            <strong class="p-stat-value" id="presentCount">0</strong>
+        </div>
+    </div>
+
+    <div class="p-stat-card border-orange">
+        <div class="p-stat-icon">
+            <i class="fa-solid fa-clock"></i>
+        </div>
+        <div class="p-stat-info">
+            <span class="p-stat-label">En retard</span>
+            <strong class="p-stat-value" id="lateCount">0</strong>
+        </div>
+    </div>
+
+    <div class="p-stat-card border-red">
+        <div class="p-stat-icon">
+            <i class="fa-solid fa-circle-xmark"></i>
+        </div>
+        <div class="p-stat-info">
+            <span class="p-stat-label">Absents</span>
+            <strong class="p-stat-value" id="absentCount">0</strong>
+        </div>
+    </div>
+</section>
+
+<section class="table-container">
+    <div class="table-header">
+        <h3>
+            <i class="fa-solid fa-clipboard-list"></i>
+            Journal de pointage
+        </h3>
+        <button class="export-btn" onclick="window.print()">
+            <i class="fa-solid fa-file-pdf"></i>
+            Exporter PDF
+        </button>
+    </div>
+
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th>Employé</th>
+                <th>Date</th>
+                <th>Arrivée</th>
+                <th>Départ</th>
+                <th>Statut</th>
+            </tr>
+        </thead>
+        <tbody id="presenceTable">
+            <tr>
+                <td colspan="5" style="text-align:center;">Chargement...</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+        </main>
+        
+            
+    <script src="../Controller/config.js"></script>
+    <script src="../Controller/auth-guard.js"></script>
+    <script src="../Controller/i18n-theme.js"></script>
+    <script src="../Controller/rh-presence.js"></script>
+
+    <script>
+        function logout() {
+            if(confirm("Confirmer la déconnexion ?")) {
+                localStorage.clear();
+                window.location.replace('login.html');
+            }
+        }
+    </script>
+</body>
+</html>

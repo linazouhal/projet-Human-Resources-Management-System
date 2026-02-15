@@ -1,0 +1,306 @@
+/* ============================================
+   COMMON STYLES - ALL PAGES
+   Light Glassmorphism Theme: Rose/Bleu/Violet
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gradient-luxury: linear-gradient(135deg, #FF4D7D 0%, #9D4EDD 50%, #4A90E2 100%);
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(157, 78, 221, 0.25);
+    --shadow-glow: 0 8px 32px rgba(157, 78, 221, 0.12);
+    --shadow-3d: 0 20px 60px rgba(157, 78, 221, 0.15);
+    --text-primary: #1F2937;
+    --text-secondary: #6366F1;
+    --text-muted: rgba(99, 102, 241, 0.6);
+    --sidebar-bg: rgba(157, 78, 221, 0.08);
+    --sidebar-border: rgba(157, 78, 221, 0.15);
+    --bg-page: linear-gradient(135deg, #F8F7FF 0%, #FFF5F8 50%, #F0F4FF 100%);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================
+   SIDEBAR - LIGHT GLASSMORPHISM
+   ============================================ */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    width: 280px;
+    background: var(--sidebar-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-right: 1.5px solid var(--sidebar-border);
+    padding: 2rem 1.5rem;
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: 2px 0 24px rgba(157, 78, 221, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: rgba(157, 78, 221, 0.05);
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: var(--gradient-luxury);
+    border-radius: 10px;
+}
+
+/* === LOGO === */
+.logo-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-glow);
+    transition: all 0.4s;
+}
+
+.logo-box:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-3d);
+}
+
+.logo-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--gradient-luxury);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 900;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    box-shadow: 0 6px 20px rgba(157, 78, 221, 0.2);
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.logo-name {
+    font-size: 1.1rem;
+    font-weight: 800;
+    background: var(--gradient-luxury);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo-system {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* === NAVIGATION === */
+.menu-section-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 0 1rem;
+    margin-bottom: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.menu-section-title:first-of-type {
+    margin-top: 0;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 12px;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+}
+
+.nav-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--gradient-luxury);
+    transform: scaleY(0);
+    transition: transform 0.3s;
+}
+
+.nav-item:hover {
+    background: rgba(157, 78, 221, 0.08);
+    transform: translateX(6px);
+    color: var(--text-secondary);
+}
+
+.nav-item:hover::before {
+    transform: scaleY(1);
+}
+
+.nav-item.active {
+    background: rgba(157, 78, 221, 0.15);
+    color: var(--text-secondary);
+    box-shadow: 0 4px 12px rgba(157, 78, 221, 0.12);
+}
+
+.nav-item.active::before {
+    transform: scaleY(1);
+}
+
+.nav-icon {
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+}
+
+/* ============================================
+   MAIN WRAPPER
+   ============================================ */
+
+.main-wrapper {
+    margin-left: 280px;
+    min-height: 100vh;
+    padding: 2.5rem 3rem;
+    position: relative;
+}
+
+/* ============================================
+   RESPONSIVE SIDEBAR
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .main-wrapper {
+        margin-left: 0;
+        padding: 2rem;
+    }
+
+    .sidebar {
+        width: 240px;
+        padding: 1.5rem 1rem;
+    }
+
+    .logo-text {
+        display: none;
+    }
+
+    .logo-box {
+        justify-content: center;
+        padding: 1rem;
+    }
+
+    .nav-item {
+        padding: 0.8rem 0.9rem;
+        justify-content: center;
+    }
+
+    .nav-item:hover {
+        transform: scale(1.05);
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .main-wrapper {
+        padding: 1.5rem;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        border-right: none;
+        border-top: 1.5px solid var(--sidebar-border);
+        padding: 1rem;
+        flex-direction: row;
+        gap: 0.5rem;
+        overflow-x: auto;
+    }
+
+    .logo-box {
+        display: none;
+    }
+
+    .menu-section-title {
+        display: none;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        gap: 0.25rem;
+    }
+
+    .nav-item {
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 0.6rem 0.75rem;
+        font-size: 0.75rem;
+    }
+
+    .nav-icon {
+        font-size: 1.25rem;
+    }
+}

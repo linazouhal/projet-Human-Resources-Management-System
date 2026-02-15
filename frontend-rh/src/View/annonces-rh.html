@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annonces - RH</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/variables.css">
+    <link rel="stylesheet" href="../CSS/dashboard-rh.css">
+    <link rel="stylesheet" href="../CSS/annonces-rh.css">
+    <link rel="stylesheet" href="../CSS/side-barre.css">
+    <link rel="stylesheet" href="../CSS/fix-clicks.css">
+    <link rel="stylesheet" href="../CSS/dark-mode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+   
+    
+<aside class="sidebar">
+        <div class="logo-box">
+            <div class="logo-square">
+                <span class="logo-letters">HR</span>
+            </div>
+            <h1 class="logo-title">HR<span class="logo-system">System</span></h1>
+        </div>
+        
+        <nav class="sidebar-section">
+            <p class="section-title">Menu Principal</p>
+            <div class="nav-menu">
+                <a href="dashboard-rh.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-chart-pie"></i></span>
+    <span>Vue d'ensemble</span>
+</a>
+
+<a href="employees.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-users"></i></span>
+    <span>Employés</span>
+</a>
+
+<a href="rh-presence.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-clock"></i></span>
+    <span>Présence</span>
+</a>
+
+<a href="rh-departements.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-folder-tree"></i></span>
+    <span>Départements</span>
+</a>
+            </div>
+        </nav>
+
+        <nav class="sidebar-section">
+            <p class="section-title">Gestion RH</p>
+            <div class="nav-menu">
+                <a href="annonces-rh.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-bullhorn"></i></span>
+    <span>Annonces</span>
+</a>
+
+<a href="leaves.html" class="nav-link">
+    <span class="nav-icon"><i class="fa-solid fa-calendar-days"></i></span>
+    <span>Congés</span>
+</a>
+
+<a href="bulletins-rh.html" class="nav-link active">
+    <span class="nav-icon"><i class="fa-solid fa-file-invoice-dollar"></i></span>
+    <span>Bulletins de paie</span>
+</a>
+            </div>
+        </nav>
+
+       
+<a href="#" onclick="logout()" class="nav-link" style="color: #f87171;">
+    <span class="nav-icon"><i class="fa-solid fa-right-from-bracket"></i></span>
+    <span>Déconnexion</span>
+</a>
+            </div>
+        </nav>
+    </aside>
+
+
+    <main class="main-wrapper">
+    
+    <header class="page-header">
+        <div>
+            <h1 class="page-title"><i class="fa-solid fa-bullhorn"></i> Annonces</h1>
+            <p class="page-subtitle">Communiquez avec vos employés</p>
+        </div>
+        <button class="btn-primary" onclick="openCreateModal()">
+            <i class="fa-solid fa-plus"></i> Nouvelle annonce
+        </button>
+    </header>
+
+    
+    <div class="stats-grid">
+        <div class="stat-card purple">
+            <div class="stat-icon"><i class="fa-solid fa-chart-simple"></i></div>
+            <div class="stat-label">Total annonces</div>
+            <div class="stat-value" id="totalAnnouncements">--</div>
+            <div class="stat-subtitle">Toutes les annonces</div>
+        </div>
+
+        <div class="stat-card blue">
+            <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="stat-label">Actives</div>
+            <div class="stat-value" id="activeAnnouncements">--</div>
+            <div class="stat-subtitle">En ligne actuellement</div>
+        </div>
+
+        
+
+    </div>
+
+        <div class="filters-bar">
+    <div class="filter-group">
+        <label><i class="fa-solid fa-tag"></i> Type</label>
+        <select id="typeFilter" onchange="filterAnnouncements()">
+            <option value="">Tous les types</option>
+            <option value="info"><i class="fa-solid fa-circle-info"></i> Information</option>
+            <option value="warning"><i class="fa-solid fa-triangle-exclamation"></i> Avertissement</option>
+            <option value="urgent"><i class="fa-solid fa-bell"></i> Urgent</option>
+            <option value="success"><i class="fa-solid fa-circle-check"></i> Succès</option>
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <label><i class="fa-solid fa-bullseye"></i> Cible</label>
+        <select id="targetFilter" onchange="filterAnnouncements()">
+            <option value="">Toutes les cibles</option>
+            <option value="all"><i class="fa-solid fa-users"></i> Tous les employés</option>
+            <option value="department"><i class="fa-solid fa-building"></i> Par département</option>
+            <option value="specific"><i class="fa-solid fa-user"></i> Spécifique</option>
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <label><i class="fa-solid fa-chart-simple"></i> Statut</label>
+        <select id="statusFilter" onchange="filterAnnouncements()">
+            <option value="">Tous</option>
+            <option value="active"><i class="fa-solid fa-circle-check"></i> Actives</option>
+            <option value="archived"><i class="fa-solid fa-box-archive"></i> Archivées</option>
+            <option value="pinned"><i class="fa-solid fa-thumbtack"></i> Épinglées</option>
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <label><i class="fa-solid fa-magnifying-glass"></i> Recherche</label>
+        <input type="text" id="searchInput" placeholder="Titre de l'annonce..." onkeyup="filterAnnouncements()">
+    </div>
+</div>
+     
+        <div class="announcements-container" id="announcementsContainer">
+            <div class="loading-state">
+                <div class="loading-spinner"></div>
+                <p>Chargement des annonces...</p>
+            </div>
+        </div>
+    </main>
+
+   
+    <div id="announcementModal" class="modal">
+        <div class="modal-overlay" onclick="closeAnnouncementModal()"></div>
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2 id="modalTitle">➕ Nouvelle annonce</h2>
+                <button class="close-btn" onclick="closeAnnouncementModal()">✕</button>
+            </div>
+
+            <form id="announcementForm" >
+                <div class="modal-body">
+                   
+                    <div class="form-group">
+                        <label>Titre de l'annonce *</label>
+                        <input type="text" id="announcementTitle" placeholder="Ex: Réunion d'équipe mensuelle" required>
+                    </div>
+
+                  
+                    <div class="form-group">
+                        <label>Contenu *</label>
+                        <textarea id="announcementContent" rows="6" placeholder="Décrivez votre annonce en détail..." required></textarea>
+                    </div>
+
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Type *</label>
+                            <select id="announcementType" required>
+                                <option value="info">ℹ️ Information</option>
+                                <option value="warning">⚠️ Avertissement</option>
+                                <option value="urgent">🚨 Urgent</option>
+                                <option value="success">✅ Succès</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Destinataires *</label>
+                            <select id="announcementTarget" onchange="handleTargetChange()" required>
+                                <option value="all">👥 Tous les employés</option>
+                                <option value="department">🏢 Un département spécifique</option>
+                                <option value="specific">👤 Employés spécifiques</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    
+                    <div class="form-group" id="departmentGroup" style="display: none;">
+                        <label>Département</label>
+                        <select id="announcementDepartment">
+                            <option value="">-- Choisir un département --</option>
+                        </select>
+                    </div>
+
+                    
+                    <div class="form-group" id="specificUsersGroup" style="display: none;">
+                        <label>Employés spécifiques</label>
+                        <div class="users-checkbox-list" id="usersCheckboxList">
+                           
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date d'expiration (optionnel)</label>
+                            <input type="datetime-local" id="announcementExpiry">
+                            <p class="help-text">L'annonce sera automatiquement masquée après cette date</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="announcementPinned">
+                                <span>📌 Épingler cette annonce</span>
+                            </label>
+                            <p class="help-text">L'annonce apparaîtra en haut de la liste</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeAnnouncementModal()">Annuler</button>
+                    <button type="submit" class="btn-primary">💾 Publier l'annonce</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../Controller/config.js"></script>
+    <script src="../Controller/auth-guard.js"></script>
+    <script src="../Controller/i18n-theme.js"></script>
+    <script src="../Controller/annonces-rh.js"></script>
+</body>
+</html>

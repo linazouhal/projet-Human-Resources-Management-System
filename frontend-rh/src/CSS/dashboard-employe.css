@@ -1,0 +1,919 @@
+/* ========================================
+   DASHBOARD ULTRA PREMIUM - LUXE ÉDITION
+   Thème: Rose/Bleu/Mauve WOW Effect
+   Design: Glassmorphism + 3D + Animations
+======================================== */
+
+:root {
+    /* === SIDEBAR - Gradients Luxueux === */
+    --sidebar-bg: linear-gradient(180deg, #7C3AED 0%, #6366F1 100%);
+    --sidebar-overlay: linear-gradient(135deg, rgba(168, 85, 247, 0.95), rgba(99, 102, 241, 0.95));
+    --sidebar-hover: rgba(255,255,255,0.15);
+    --sidebar-active: linear-gradient(135deg, #ca81ea 0%, #EC4899 100%);
+    
+    /* === MAIN - Backgrounds Premium === */
+    --main-bg: #F8FAFC;
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    
+    /* === Gradients Animés === */
+    --accent-animated: linear-gradient(270deg, #3B82F6, #8B5CF6, #EC4899, #A855F7);
+    --gradient-shine: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+    --gradient-glow: radial-gradient(circle at center, rgba(168, 85, 247, 0.4), transparent);
+    
+    /* === Shadows Luxe === */
+    --shadow-glow-violet: 0 10px 40px rgba(139, 92, 246, 0.5);
+    --shadow-glow-pink: 0 10px 40px rgba(236, 72, 153, 0.5);
+    --shadow-glow-blue: 0 10px 40px rgba(59, 130, 246, 0.5);
+    --shadow-premium: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+/* ========================================
+   GLOBAL - Fond Animé
+======================================== */
+* { 
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+}
+
+body { 
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
+    background: var(--main-bg); 
+    margin: 0; 
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Fond animé avec particules */
+body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(236, 72, 153, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 60%);
+    animation: particleMove 20s ease-in-out infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+
+@keyframes particleMove {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(5%, -5%) rotate(120deg); }
+    66% { transform: translate(-5%, 5%) rotate(240deg); }
+}
+
+/* Mesh gradient overlay */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(168, 85, 247, 0.03) 2px, rgba(168, 85, 247, 0.03) 4px),
+        repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(236, 72, 153, 0.03) 2px, rgba(236, 72, 153, 0.03) 4px);
+    animation: meshMove 30s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+}
+
+@keyframes meshMove {
+    0% { background-position: 0 0, 0 0; }
+    100% { background-position: 100px 100px, -100px -100px; }
+}
+
+.app-layout { 
+    display: grid; 
+    grid-template-columns: 280px 1fr; 
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+/* ========================================
+   SIDEBAR - GLASSMORPHISM LUXE
+======================================== */
+.sidebar { 
+    background: var(--sidebar-bg);
+    padding: 25px; 
+    color: #E9D5FF;
+    border-right: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 4px 0 40px rgba(124, 58, 237, 0.3);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+}
+
+/* Glass overlay effect */
+.sidebar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, 
+        rgba(255, 255, 255, 0.15) 0%, 
+        rgba(255, 255, 255, 0.05) 50%,
+        transparent 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Animated glow effect */
+.sidebar::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: -50%;
+    width: 200%;
+    height: 300%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+    animation: sidebarGlow 10s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes sidebarGlow {
+    0%, 100% { 
+        transform: translate(0, 0) scale(1); 
+        opacity: 0.3; 
+    }
+    50% { 
+        transform: translate(20%, 20%) scale(1.2); 
+        opacity: 0.6; 
+    }
+}
+
+/* Logo - Ultra Premium */
+.logo-box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    position: relative;
+    z-index: 2;
+}
+
+.logo-square {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #3B82F6, #EC4899);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 900;
+    font-size: 1.25rem;
+    box-shadow: 0 8px 24px rgba(236, 72, 153, 0.6);
+    position: relative;
+    overflow: hidden;
+    animation: logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(5deg); }
+}
+
+/* Shine effect sur logo */
+.logo-square::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: var(--gradient-shine);
+    animation: logoShine 4s infinite;
+}
+
+@keyframes logoShine {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.logo-title { 
+    color: white; 
+    font-size: 22px; 
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 2;
+}
+
+.logo-title span { 
+    background: linear-gradient(135deg, #D8B4FE, #F9A8D4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 400; 
+}
+
+/* User Card - Glassmorphism */
+.user-card-dark { 
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+    border-radius: 14px; 
+    padding: 15px;
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    margin-bottom: 30px;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.user-card-dark::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.user-card-dark:hover {
+    background: rgba(255,255,255,0.18);
+    border-color: rgba(255,255,255,0.3);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
+}
+
+.user-card-dark:hover::before {
+    opacity: 1;
+}
+
+.user-avatar { 
+    width: 42px; 
+    height: 42px; 
+    background: linear-gradient(135deg, #3B82F6, #EC4899); 
+    border-radius: 12px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    color: white; 
+    font-weight: 900;
+    font-size: 16px;
+    box-shadow: 0 6px 20px rgba(236, 72, 153, 0.6);
+    position: relative;
+    overflow: hidden;
+}
+
+.user-avatar::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: avatarRotate 3s linear infinite;
+}
+
+@keyframes avatarRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.user-details h3 { 
+    font-size: 14px; 
+    color: white; 
+    margin: 0;
+    font-weight: 700;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.user-details p { 
+    font-size: 11px; 
+    margin: 0; 
+    color: #C4B5FD;
+    font-weight: 500;
+}
+
+/* Navigation - Premium Effects */
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.nav-link { 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    padding: 13px 14px; 
+    color: #E9D5FF;
+    text-decoration: none; 
+    border-radius: 12px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 600;
+    font-size: 14px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Ripple effect */
+.nav-link::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.nav-link:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* Glow bar */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 70%;
+    background: linear-gradient(90deg, white, transparent);
+    border-radius: 0 4px 4px 0;
+    transition: width 0.4s ease;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+}
+
+.nav-link:hover { 
+    color: white; 
+    background: var(--sidebar-hover);
+    transform: translateX(10px) scale(1.05);
+    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15);
+}
+
+.nav-link:hover::after {
+    width: 4px;
+}
+
+.nav-link.active { 
+    background: var(--sidebar-active);
+    color: white; 
+    box-shadow: 0 8px 30px rgba(236, 72, 153, 0.5);
+    transform: translateX(6px) scale(1.03);
+}
+
+.nav-link.active::after {
+    width: 4px;
+}
+
+.nav-icon,
+.nav-link svg {
+    width: 20px;
+    height: 20px;
+    transition: all 0.4s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.nav-link:hover .nav-icon,
+.nav-link:hover svg {
+    transform: scale(1.2) rotate(5deg);
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6));
+}
+
+.section-title {
+    font-size: 11px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 30px 0 15px 12px;
+    position: relative;
+    z-index: 2;
+}
+
+/* ========================================
+   MAIN CONTENT - Premium Layout
+======================================== */
+.main-wrapper { 
+    padding: 40px; 
+    max-width: 1400px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+/* Welcome Bar - Animated Gradient Title */
+.welcome-bar {
+    margin-bottom: 3rem;
+    text-align: center;
+    position: relative;
+}
+
+.welcome-text h1 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    background: var(--accent-animated);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    letter-spacing: -1.5px;
+    animation: gradientWave 8s ease infinite;
+    position: relative;
+}
+
+@keyframes gradientWave {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Underline animé */
+.welcome-text h1::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 5px;
+    background: linear-gradient(90deg, #3B82F6, #EC4899);
+    border-radius: 3px;
+    box-shadow: 0 4px 20px rgba(236, 72, 153, 0.5);
+    animation: underlinePulse 2s ease-in-out infinite;
+}
+
+@keyframes underlinePulse {
+    0%, 100% { width: 120px; opacity: 1; }
+    50% { width: 160px; opacity: 0.7; }
+}
+
+.welcome-text p {
+    color: #64748B;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* ========================================
+   STATS CARDS - ULTRA PREMIUM 3D
+======================================== */
+.stats-grid { 
+    display: grid; 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 28px; 
+    margin: 25px 0 40px 0;
+    perspective: 1000px;
+}
+
+.stat-card { 
+    background: white; 
+    padding: 32px; 
+    border-radius: 24px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    transform-style: preserve-3d;
+}
+
+/* Barre supérieure animée */
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    transform-origin: left;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Particules flottantes */
+.stat-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+}
+
+.stat-card:hover {
+    transform: translateY(-12px) rotateX(5deg) rotateY(-2deg) scale(1.03);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+}
+
+.stat-card:hover::before {
+    transform: scaleX(1);
+    box-shadow: 0 0 30px currentColor;
+}
+
+.stat-card:hover::after {
+    opacity: 1;
+    animation: particleSwirl 4s ease-in-out infinite;
+}
+
+@keyframes particleSwirl {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(-20%, -20%) rotate(180deg); }
+}
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    position: relative;
+    z-index: 1;
+}
+
+.stat-value { 
+    font-size: 40px; 
+    font-weight: 900; 
+    display: block;
+    line-height: 1;
+    letter-spacing: -1.5px;
+    position: relative;
+}
+
+/* Effet glow sur valeur au hover */
+.stat-card:hover .stat-value {
+    animation: valueGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes valueGlow {
+    0%, 100% { filter: drop-shadow(0 0 0px currentColor); }
+    50% { filter: drop-shadow(0 0 10px currentColor); }
+}
+
+.stat-desc {
+    color: #64748B;
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-icon {
+    width: 68px; 
+    height: 68px;
+    border-radius: 18px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-card:hover .stat-icon {
+    transform: scale(1.15) rotate(10deg);
+    filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.2));
+}
+
+.stat-icon svg,
+.stat-icon i {
+    width: 30px;
+    height: 30px;
+    transition: all 0.6s ease;
+}
+
+.stat-card:hover .stat-icon svg,
+.stat-card:hover .stat-icon i {
+    transform: scale(1.2);
+}
+
+/* === BLEU - Ocean Premium === */
+.stat-card.blue { 
+    background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%); 
+    border: 1px solid #BFDBFE;
+}
+
+.stat-card.blue::before {
+    background: linear-gradient(90deg, #3B82F6, #8B5CF6, #3B82F6);
+    background-size: 200% 100%;
+    animation: gradientSlide 3s linear infinite;
+}
+
+@keyframes gradientSlide {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.stat-card.blue .stat-value { 
+    background: linear-gradient(135deg, #3B82F6, #8B5CF6); 
+    background-clip: text; 
+    -webkit-background-clip: text; 
+    -webkit-text-fill-color: transparent; 
+}
+
+.stat-card.blue .stat-icon {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(139, 92, 246, 0.15));
+    box-shadow: 0 8px 32px rgba(59, 130, 246, 0.3);
+}
+
+.stat-card.blue:hover {
+    box-shadow: var(--shadow-glow-blue);
+}
+
+/* === MAUVE - Royal Premium === */
+.stat-card.purple { 
+    background: linear-gradient(135deg, #FAF5FF 0%, #F3E8FF 100%); 
+    border: 1px solid #E9D5FF;
+}
+
+.stat-card.purple::before {
+    background: linear-gradient(90deg, #A855F7, #EC4899, #A855F7);
+    background-size: 200% 100%;
+    animation: gradientSlide 3s linear infinite;
+}
+
+.stat-card.purple .stat-value { 
+    background: linear-gradient(135deg, #A855F7, #EC4899); 
+    background-clip: text; 
+    -webkit-background-clip: text; 
+    -webkit-text-fill-color: transparent; 
+}
+
+.stat-card.purple .stat-icon {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(236, 72, 153, 0.15));
+    box-shadow: 0 8px 32px rgba(168, 85, 247, 0.3);
+}
+
+.stat-card.purple:hover {
+    box-shadow: var(--shadow-glow-violet);
+}
+
+/* === ROSE - Luxury Premium === */
+.stat-card.pink { 
+    background: linear-gradient(135deg, #FDF2F8 0%, #FCE7F3 100%); 
+    border: 1px solid #FBCFE8;
+}
+
+.stat-card.pink::before {
+    background: linear-gradient(90deg, #EC4899, #F472B6, #EC4899);
+    background-size: 200% 100%;
+    animation: gradientSlide 3s linear infinite;
+}
+
+.stat-card.pink .stat-value { 
+    background: linear-gradient(135deg, #EC4899, #F472B6); 
+    background-clip: text; 
+    -webkit-background-clip: text; 
+    -webkit-text-fill-color: transparent; 
+}
+
+.stat-card.pink .stat-icon {
+    background: linear-gradient(135deg, rgba(236, 72, 153, 0.15), rgba(244, 114, 182, 0.15));
+    box-shadow: 0 8px 32px rgba(236, 72, 153, 0.3);
+}
+
+.stat-card.pink:hover {
+    box-shadow: var(--shadow-glow-pink);
+}
+
+/* === VERT - Success Premium === */
+.stat-card.green { 
+    background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%); 
+    border: 1px solid #BBF7D0;
+}
+
+.stat-card.green::before {
+    background: linear-gradient(90deg, #10B981, #34D399, #10B981);
+    background-size: 200% 100%;
+    animation: gradientSlide 3s linear infinite;
+}
+
+.stat-card.green .stat-value { 
+    background: linear-gradient(135deg, #10B981, #34D399); 
+    background-clip: text; 
+    -webkit-background-clip: text; 
+    -webkit-text-fill-color: transparent; 
+}
+
+.stat-card.green .stat-icon {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(52, 211, 153, 0.15));
+    box-shadow: 0 8px 32px rgba(16, 185, 129, 0.3);
+}
+
+/* ========================================
+   ACTIVITY BOX - Glassmorphism Premium
+======================================== */
+.activity-box {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    position: relative;
+    overflow: hidden;
+}
+
+.activity-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.03), rgba(236, 72, 153, 0.03));
+    pointer-events: none;
+}
+
+.box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(168, 85, 247, 0.1);
+    position: relative;
+    z-index: 1;
+}
+
+.box-header h3 {
+    font-size: 1.3rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #A855F7, #EC4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.04), rgba(236, 72, 153, 0.04));
+    border: 1px solid rgba(168, 85, 247, 0.1);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.activity-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    background: linear-gradient(90deg, rgba(168, 85, 247, 0.15), transparent);
+    transition: width 0.5s ease;
+}
+
+.activity-item:hover {
+    transform: translateX(10px) scale(1.02);
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.08), rgba(236, 72, 153, 0.08));
+    border-color: rgba(168, 85, 247, 0.2);
+    box-shadow: 0 8px 32px rgba(168, 85, 247, 0.15);
+}
+
+.activity-item:hover::before {
+    width: 4px;
+}
+
+.activity-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+}
+
+.activity-item:hover .activity-icon {
+    transform: scale(1.15) rotate(5deg);
+}
+
+/* ========================================
+   ANIMATIONS ENTRÉE - Stagger Effect
+======================================== */
+@keyframes fadeInUp {
+    from { 
+        opacity: 0; 
+        transform: translateY(40px) scale(0.95); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0) scale(1); 
+    }
+}
+
+.stat-card { 
+    animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) backwards; 
+}
+.stat-card:nth-child(1) { animation-delay: 0.1s; }
+.stat-card:nth-child(2) { animation-delay: 0.2s; }
+.stat-card:nth-child(3) { animation-delay: 0.3s; }
+.stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+/* ========================================
+   RESPONSIVE - Mobile Premium
+======================================== */
+@media (max-width: 1024px) {
+    .stats-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+    .app-layout { grid-template-columns: 1fr; }
+    
+    .sidebar { 
+        position: fixed; 
+        transform: translateX(-100%); 
+        z-index: 1000;
+        width: 280px;
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .sidebar.open { transform: translateX(0); }
+    
+    .main-wrapper { padding: 1.5rem; }
+    
+    .welcome-text h1 { font-size: 2rem; }
+    
+    .stat-card { 
+        padding: 24px;
+        transform: none !important;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-6px) !important;
+    }
+}
+/* ========================================
+   FIX : Sidebar scrollable & déconnexion visible
+======================================== */
+.sidebar {
+    padding-bottom: 80px !important; /* Force un espace en bas */
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Espace fantôme pour scroller jusqu'en bas */
+.sidebar::after {
+    content: '';
+    display: block;
+    height: 60px;
+}
+
+/* Style pour le divider */
+.nav-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.15);
+    margin: 1.5rem 0;
+}
+
+/* Section title dans sidebar */
+.sidebar-section {
+    margin: 1rem 0 0.75rem 0;
+}
+
+.sidebar .section-title {
+    font-size: 11px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 0 0 0.75rem 12px;
+}
+
+/* Logout link en rouge */
+.logout-link {
+    color: #FCA5A5 !important;
+}
+
+.logout-link:hover {
+    background: rgba(239, 68, 68, 0.15) !important;
+    color: #FEE2E2 !important;
+}

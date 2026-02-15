@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Inscription - HR System</title>
+    <link rel="stylesheet" href="../CSS/variables.css">
+    <link rel="stylesheet" href="..//CSS/inscription.css">
+    <link rel="stylesheet" href="..//CSS/alert.css">
+</head>
+<body class="auth-page">
+
+    <a href="./index.html" class="back-link">← Retour</a>
+    
+    <div id="errorAlert" class="error-alert"></div>
+    <div id="successAlert" class="success-alert"></div>
+
+    <div class="auth-container">
+        <div class="auth-side-left">
+            <div class="logo">HR<span>System</span></div>
+            <h1>Rejoignez-nous !</h1>
+            <p>Créez votre compte gratuitement en quelques secondes.</p>
+            <ul class="features">
+                <li> Inscription rapide</li>
+                <li> Gestion des rôles intégrée</li>
+                <li> Mise en route immédiate</li>
+            </ul>
+        </div>
+
+        <div class="auth-form-right">
+            <form id="registerForm">
+                <h2>Créer un compte</h2>
+                
+                <div class="form-row" style="display: flex; gap: 10px;">
+                    <div class="input-group">
+                        <label>👤 Prénom</label>
+                        <input type="text" id="firstName" placeholder="Jean" required>
+                    </div>
+                    <div class="input-group">
+                        <label>👤 Nom</label>
+                        <input type="text" id="lastName" placeholder="Dupont" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>📧 Email</label>
+                    <input type="email" id="email" placeholder="jean@email.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label>🔒 Mot de passe</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password" placeholder="••••••••" required>
+                        <button type="button" class="eye-btn" id="btnPass">👁️</button>
+                    </div>
+                    <div class="password-strength">
+                        <div class="strength-bar-container">
+                            <div id="strengthBar" class="strength-bar"></div>
+                        </div>
+                        <span id="strengthText" class="strength-text"></span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>🔒 Confirmer</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="confirmPassword" placeholder="••••••••" required>
+                        <button type="button" class="eye-btn" id="btnConfirm">👁️</button>
+                    </div>
+                </div>
+
+                <div class="role-selection">
+                    <span class="role-label">Choisissez votre rôle</span>
+                    <div class="role-options">
+                        <label class="role-option">
+                            <input type="radio" name="role" value="employee" checked>
+                            <div class="role-box">
+                                <span class="role-icon">👤</span>
+                                <span class="role-name">Employé</span>
+                            </div>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="role" value="rh">
+                            <div class="role-box">
+                                <span class="role-icon">📋</span>
+                                <span class="role-name">RH</span>
+                            </div>
+                        </label>
+                        
+                    </div>
+                </div>
+
+                <label class="checkbox-container">
+                    <input type="checkbox" id="acceptTerms" required>
+                    <span class="checkmark"></span>
+                    J'accepte les conditions
+                </label>
+
+                <button type="submit" id="registerBtn" class="btn-login">Créer mon compte</button>
+
+                <div class="footer-auth">
+                    Déjà un compte ? <a href="login.html">Se connecter</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="../Controller/config.js"></script>
+    <script src="../Controller/inscription.js"></script>
+</body>
+</html>
